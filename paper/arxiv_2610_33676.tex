@@ -1,0 +1,1661 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Ft}{\mathbb{F}_2}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\dH}{d_{\mathrm{H}}}
+\newcommand{\PC}{\mathrm{PC}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\spn}{\mathrm{span}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\leandecl}[1]{\texttt{#1}}
+
+\title[Diagonal-Coherent Linear Codes]{Diagonal-Coherent Linear Codes: Higher-Distance Obstructions,\\Multi-Fold Zero-Sum Packings, and Finite-Field Extensions}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 94B05, 94B65; Secondary 05B25, 51E22}
+\keywords{Diagonal-coherent linear codes, Hamming codes, Gold codes, BCH codes,
+Krawtchouk polynomials, zero-sum partitions, finite projective spaces, ovals
+and hyperovals, maximum distance separable codes}
+
+\begin{document}
+
+\begin{abstract}
+For an integer $s \ge 2$, a finite field $\Fq$, and a block length $m \ge 1$,
+the $s$-fold diagonal embedding $\iota_s : \Fq^m \to \Fq^{s m}$ defined by
+$\iota_s(u) = (u, u, \ldots, u)$ has image $\Delta_m^{(s)}$ and multiplies
+Hamming weight by $s$. Every linear code $C \le \Fq^{s m}$ of minimum distance
+at least $d$ therefore meets $\Delta_m^{(s)}$ in a subspace of dimension at
+most $\kappa_q(m, \lceil d / s \rceil)$, the largest dimension of an
+$[m, k, \ge \lceil d / s \rceil]_q$ linear code, and codes attaining this bound
+are called $d$-diagonal-coherent (with $\iota = \iota_2$ and
+$\Delta_m = \Delta_m^{(2)}$ for $s = 2$). For binary codes with $d = 3$,
+Jon-Lark Kim established zero dimension loss relative to $\kappa_2(2 m, 3)$ for
+all $m \ge 2$, enumerated all extremal codes, showed that minimum distance $4$
+is attained precisely when $m$ is a power of $2$, and posed three open
+problems: whether a binary $d$-diagonal-coherent code of full optimal dimension
+$\kappa_2(2 m, d)$ exists for every $m$ and $d$; how the no-loss theorem and
+code characterization extend to $s$-fold binary diagonals $\Delta_m^{(s)}$; and
+what the $q$-ary analogues are at minimum distance $3$, including enumeration
+across non-unique diagonal cores and classification of extremal codes reaching
+minimum distance $4$.
+
+We resolve all three problems completely. First, we establish a general binary
+dual sphere-packing obstruction
+$\sum_{j = 0}^e \binom{m}{j} \le 2^{\dim C - \dim(C \cap \Delta_m)}$ whenever
+$d(C^\perp) \ge 4 e + 1$; combining self-contained quadratic and cubic
+Krawtchouk moment inequalities with the extended double-error-correcting
+Bose--Chaudhuri--Hocquenghem $[16, 7, 6]_2$ code and the extended Gold family
+$[2^{2 t + 1}, 4 t + 3, \ge 2^{2 t} - 2^t]_2$, we prove
+$\kappa_2(16, 6) = 7$, $\kappa_2(28, 12) = 7$, $\kappa_2(32, 12) = 11$, and the
+sharp bound $|C \cap \Delta_{16}| \le 64 < 128 = 2^{\kappa_2(16, 6)}$ for every
+$[32, 11, \ge 12]_2$ code, refuting the higher-distance problem with
+$8 \le \kappa_2^{\mathrm{diag}}(16, 12) \le 10 < 11$, while proving zero loss
+for all $1 \le d \le 4$ ($m \ge 2$), for all $m < d \le 2 m$ ($m \ge 1$), and
+whenever $\kappa_2(2 m, d) \le \kappa_2(m, \lceil d / 2 \rceil) + 1$, along
+with Plotkin and covering-radius sandwich bounds. Second, for $s$-fold binary
+diagonals ($s \ge 3$, $m \ge 2$, $d = 3$), a constructive proof of the zero-sum
+partition theorem for $\Ft^r \setminus \{0\}$ yields zero loss if and only if
+$2^{r_0} - 1 - s m \notin \{1, 2\}$ (where
+$r_0 = \min\{r \ge 2 : s m \le 2^r - 1\}$), an exact one-bit loss otherwise
+(for $s = 3$ precisely when $3 m + 2 = 2^{2 t + 1}$, $t \ge 1$, and never for
+$s = 4$), and exact enumeration via ordered zero-sum $s$-set packings. Third,
+over every finite field $\Fq$ ($m \ge 2$, $d = 3$), we classify all
+$(q - 1)^{m - 1}$ diagonal cores, establish monomial core-independence, prove
+universal zero loss for even $q$ and a zero-loss versus one-symbol-loss
+dichotomy at $2 m \le q^{r_0 - 1} - 1$ for odd $q$ (where
+$r_0 = \min\{r \ge 2 : 2 m (q - 1) \le q^r - 1\}$), determine exact counts via
+$m$-edge matchings in disjoint unions of $K_q$, and prove that minimum distance
+$4$ is reached if and only if $q = 2$ and $m = 2^k$ ($k \ge 1$), even
+$q \ge 4$ and $m = q / 2 + 1$, or odd $q \ge 3$ and $m = (q + 1) / 2$. All main
+results are formalized in Lean~4 using Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $\Fq$ be a finite field of order $q \ge 2$. For an integer $n \ge 0$, equip
+$\Fq^n$ with the Hamming weight
+$\wt(x) = |\{i \in \{0, \ldots, n - 1\} : x_i \neq 0\}|$, the Hamming distance
+$\dH(x, y) = \wt(x - y)$, and the standard symmetric bilinear form
+$\langle x, y \rangle = \sum_{i = 0}^{n - 1} x_i y_i$. A linear code
+$C \le \Fq^n$ has minimum distance at least $d$, written $d(C) \ge d$, if
+$\wt(c) \ge d$ for every nonzero $c \in C$; we denote its Euclidean dual by
+$C^\perp = \{y \in \Fq^n : \langle c, y \rangle = 0 \text{ for all } c \in C\}$
+and set
+\[
+  \kappa_q(n, d) = \max\{\dim_{\Fq} C : C \le \Fq^n,\ d(C) \ge d\},
+\]
+taking $\kappa_q(n, d) = 0$ when $d > n$ since $\{0\}$ vacuously satisfies
+$d(\{0\}) \ge d$. Determining $\kappa_q(n, d)$ and measuring the dimension cost
+of algebraic subcode constraints brings together the sphere-packing bound of
+Hamming~\cite{Hamming1950}, the $(u \mid u + v)$ construction of
+Plotkin~\cite{Plotkin1960}, the residual-code inequality of
+Griesmer~\cite{Griesmer1960}, the dual weight transform of
+MacWilliams~\cite{MacWilliams1963}, and the linear programming method of
+Delsarte~\cite{Delsarte1976}; see Huffman and Pless~\cite{HuffmanPless2003} for
+general background.
+
+In \emph{Extremal diagonal-coherent binary codes: shortened Hamming cores, deep
+holes, and the 64 I-Ching hexagrams}~\cite{Kim2026}, Jon-Lark Kim introduced
+linear codes in $\Fq^{2 m}$ achieving maximum possible intersection with the
+diagonal subspace
+\[
+  \Delta_m = \iota(\Fq^m) = \{(u, u) : u \in \Fq^m\} \le \Fq^{2 m},
+\]
+where $\iota : \Fq^m \to \Fq^{2 m}$ is the doubling map $\iota(u) = (u, u)$
+\cite[Definition~6.1]{Kim2026}. Because $\wt(\iota(u)) = 2\,\wt(u)$, every
+linear code $C \le \Fq^{2 m}$ with $d(C) \ge d$ has diagonal preimage
+$T = \iota^{-1}(C) \le \Fq^m$ satisfying $d(T) \ge \lceil d / 2 \rceil$, and
+hence
+\[
+  \dim_{\Fq}(C \cap \Delta_m) \le \kappa_q(m, \lceil d / 2 \rceil),
+  \qquad
+  |C \cap \Delta_m| \le q^{\kappa_q(m, \lceil d / 2 \rceil)}
+\]
+\cite[Proposition~6.2]{Kim2026}. Following \cite[Definition~6.4 and
+Problem~6.30]{Kim2026}, a linear code $C \le \Fq^{2 m}$ is called
+\emph{$d$-diagonal-coherent} if $d(C) \ge d$ and
+$|C \cap \Delta_m| = q^{\kappa_q(m, \lceil d / 2 \rceil)}$. We write
+\[
+  \kappa_q^{\mathrm{diag}}(m, d)
+  = \max\{\dim_{\Fq} C : C \le \Fq^{2 m} \text{ is } d\text{-diagonal-coherent}\},
+\]
+so $\kappa_q(m, \lceil d / 2 \rceil) \le \kappa_q^{\mathrm{diag}}(m, d) \le
+\kappa_q(2 m, d)$ whenever $m \ge 1$ and $1 \le d \le 2 m$.
+
+When $q = 2$, $d = 3$, and $m \ge 2$, one has $\lceil 3 / 2 \rceil = 2$ and
+$\kappa_2(m, 2) = m - 1$, attained uniquely by the zero-sum hyperplane
+$E_m = \{u \in \Ft^m : \sum_{j = 0}^{m - 1} u_j = 0\}$, so a code
+$C \le \Ft^{2 m}$ with $d(C) \ge 3$ is $3$-diagonal-coherent if and only if
+$\iota(E_m) \le C$ \cite[Corollary~6.3]{Kim2026}. For a parity-check matrix
+$H = [h_0 \ldots h_{2 m - 1}] \in \Ft^{r \times 2 m}$, one has $d(C) \ge 3$ and
+$\iota(E_m) \le C$ if and only if the columns $h_i$ are nonzero and pairwise
+distinct and all $m$ pair sums $h_j + h_{m + j}$ ($0 \le j < m$) equal a single
+nonzero vector $e \in \Ft^r \setminus \{0\}$ \cite[Lemma~6.5]{Kim2026}. Since
+$\Ft^r \setminus \{0, e\}$ decomposes into $2^{r - 1} - 1$ complementary pairs
+$\{v, v + e\}$, Kim proved that with $r_0 = \min\{r \ge 2 : 2 m \le 2^r - 1\}$
+one has zero dimension loss
+$\kappa_2^{\mathrm{diag}}(m, 3) = \kappa_2(2 m, 3) = 2 m - r_0$ for all
+$m \ge 2$ \cite[Theorem~6.6]{Kim2026}, obtained the exact code count
+$(2^{r_0} - 1) 2^m m! \binom{2^{r_0 - 1} - 1}{m} / |\GL_{r_0}(\Ft)|$
+\cite[Theorem~6.7]{Kim2026}, characterized distance $4$ via sum-freeness
+\cite[Lemma~6.8 and Theorem~6.9]{Kim2026}, and proved that an extremal binary
+$3$-diagonal-coherent code attains minimum distance $4$ if and only if
+$m = 2^k$ for some $k \ge 1$ \cite[Corollary~6.11]{Kim2026}, with distance-$4$
+counts in \cite[Proposition~6.14]{Kim2026}.
+
+At the close of \cite[Section~6]{Kim2026}, Kim posed three open problems:
+\begin{itemize}
+\item \textbf{Problem 6.30} \cite[Problem~6.30]{Kim2026}: decide whether for
+  every $m \ge 2$ and every $d$ with $1 \le d \le 2 m$ there exists a binary
+  $d$-diagonal-coherent linear code $C \le \Ft^{2 m}$ of optimal dimension
+  $\kappa_2(2 m, d)$.
+\item \textbf{Problem 6.31} \cite[Problem~6.31]{Kim2026}: for $s \ge 2$ and the
+  $s$-fold diagonal map $\iota_s : \Ft^m \to \Ft^{s m}$,
+  $u \mapsto (u, u, \ldots, u)$, with image $\Delta_m^{(s)}$, where every
+  $C \le \Ft^{s m}$ with $d(C) \ge d$ satisfies
+  $\dim_{\Ft}(C \cap \Delta_m^{(s)}) \le \kappa_2(m, \lceil d / s \rceil)$,
+  develop the analogue of \cite[Theorem~6.6]{Kim2026} and identify and
+  enumerate the extremal codes attaining the bound.
+\item \textbf{Problem 6.32} \cite[Problem~6.32]{Kim2026}: over an arbitrary
+  finite field $\Fq$, where $\kappa_q(m, 2) = m - 1$ for $m \ge 2$ is no longer
+  uniquely attained when $q > 2$, determine the $q$-ary analogues of
+  \cite[Theorems~6.6 and~6.7]{Kim2026} and of \cite[Corollary~6.11]{Kim2026}.
+\end{itemize}
+
+\subsection{Main results}\label{subsec:main}
+
+We resolve Problems~6.30, 6.31, and~6.32 completely across four theorems.
+
+\begin{theorem}[Dual sphere-packing obstruction and refutation of Problem~6.30]\label{thm:p630}
+The following statements hold:
+\begin{enumerate}
+\item \emph{General dual obstruction:} for all integers $m, e \ge 0$ and every
+  binary linear code $C \le \Ft^{2 m}$ satisfying $d(C^\perp) \ge 4 e + 1$,
+  \[
+    \sum_{j = 0}^e \binom{m}{j} \le 2^{\dim C - \dim(C \cap \Delta_m)}.
+  \]
+\item \emph{Exact optimal dimensions and extended Gold family:} one has
+  \[
+    \kappa_2(16, 6) = 7, \qquad \kappa_2(28, 12) = 7, \qquad \kappa_2(32, 12) = 11,
+  \]
+  and for every integer $t \ge 1$ there exists a binary linear code of length
+  $2^{2 t + 1}$, dimension $4 t + 3$, and minimum distance at least
+  $2^{2 t} - 2^t$.
+\item \emph{Sharp maximum diagonal intersection of optimal $[32, 11, 12]_2$
+  codes:} every binary linear code $C \le \Ft^{32}$ with $d(C) \ge 12$ and
+  $\dim C = 11$ satisfies $d(C^\perp) \ge 5$ and $|C \cap \Delta_{16}| \le 64$.
+  Moreover, there exists a binary $[32, 11, \ge 12]_2$ code $G$ attaining
+  $|G \cap \Delta_{16}| = 64$.
+\item \emph{Disproof of Problem~6.30:} no binary linear code $C \le \Ft^{32}$
+  of optimal dimension $\dim C = \kappa_2(32, 12) = 11$ is
+  $12$-diagonal-coherent, and the maximum $12$-diagonal-coherent dimension
+  satisfies
+  \[
+    8 \le \kappa_2^{\mathrm{diag}}(16, 12) \le 10 < 11 = \kappa_2(32, 12).
+  \]
+  Consequently, Problem~6.30 has a negative answer both across
+  $m \ge 2$, $1 \le d \le 2 m$ and across $m \ge 2$, $3 \le d \le 2 m$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:p630}(1) uses the self-duality $\Delta_m^\perp = \Delta_m$
+over $\Ft$ to identify
+$\iota^{-1}(C^\perp \cap \Delta_m) = \iota^{-1}((C + \Delta_m)^\perp)$ as a
+binary code of length $m$, codimension $\dim C - \dim(C \cap \Delta_m)$, and
+minimum distance at least $2 e + 1$. With $e = 1$ and $m = 16$, the inequality
+$1 + 16 = 17 > 16 = 2^4$ forces $\dim(C \cap \Delta_{16}) \le 11 - 5 = 6$ for
+every optimal $[32, 11, 12]_2$ code simultaneously, strictly below the extended
+double-error-correcting Bose--Chaudhuri--Hocquenghem (BCH) core dimension
+$\kappa_2(16, 6) = 7$~\cite{BoseRayChaudhuri1960}, whereas a trace-hyperplane
+coordinate ordering of the extended Gold code~\cite{Gold1968} achieves
+$\dim(G \cap \Delta_{16}) = 6$ with equality. In
+Proposition~\ref{prop:sfold-disproof} we show that the $s$-fold analogue of
+Problem~6.30 likewise fails for every integer $s \ge 3$.
+
+Our second theorem shows that any obstruction to Problem~6.30 is confined to
+the intermediate range $5 \le d \le m$: zero dimension loss holds
+unconditionally for $1 \le d \le 4$ and for $m < d \le 2 m$.
+
+\begin{theorem}[Sharp no-loss regimes and structural bounds for binary $d$-diagonal-coherent codes]\label{thm:noloss}
+The following statements hold:
+\begin{enumerate}
+\item \emph{Exact $d = 4$ formula:} for every $m \ge 2$, setting
+  $r_4 = 1 + \min\{r \ge 2 : 2 m - 1 \le 2^r - 1\}$, one has
+  \[
+    \kappa_2^{\mathrm{diag}}(m, 4) = \kappa_2(2 m, 4) = 2 m - r_4,
+  \]
+  and every $4$-diagonal-coherent code $C \le \Ft^{2 m}$ satisfies
+  $C \cap \Delta_m = \iota(E_m)$.
+\item \emph{Universal low-distance zero loss:} for every $m \ge 2$ and every
+  $1 \le d \le 4$, one has $\kappa_2^{\mathrm{diag}}(m, d) = \kappa_2(2 m, d)$.
+\item \emph{Universal high-distance zero loss:} for every $m \ge 1$ and every
+  $m < d \le 2 m$, one has
+  \[
+    \kappa_2(2 m, d) \le \kappa_2(m, \lceil d / 2 \rceil) + 1
+    \qquad \text{and} \qquad
+    \kappa_2^{\mathrm{diag}}(m, d) = \kappa_2(2 m, d).
+  \]
+\item \emph{One-bit gap criterion:} for every $m \ge 1$ and every
+  $1 \le d \le 2 m$, if
+  $\kappa_2(2 m, d) \le \kappa_2(m, \lceil d / 2 \rceil) + 1$, then
+  $\kappa_2^{\mathrm{diag}}(m, d) = \kappa_2(2 m, d)$.
+\item \emph{Plotkin and covering-radius sandwich:} for every $m \ge 1$ and
+  every $1 \le d \le 2 m$,
+  \[
+    \kappa_2(m, \lceil d / 2 \rceil) + \kappa_2(m, d)
+    \le \kappa_2^{\mathrm{diag}}(m, d) \le \kappa_2(2 m, d).
+  \]
+  Moreover, writing $\rho(T) = \max_{x \in \Ft^m} \min_{u \in T} \dH(x, u)$ for
+  the covering radius of $T \le \Ft^m$, if $2 \rho < d$ and every
+  $[m, \kappa_2(m, \lceil d / 2 \rceil), \ge \lceil d / 2 \rceil]_2$ code $T$
+  satisfies $\rho(T) \le \rho$, then
+  \[
+    \kappa_2^{\mathrm{diag}}(m, d)
+    \le \kappa_2(m, \lceil d / 2 \rceil) + \kappa_2(m, d - 2 \rho).
+  \]
+\end{enumerate}
+\end{theorem}
+
+Our third theorem resolves Problem~6.31 for all $s \ge 3$ and $m \ge 2$ at
+$d = 3$. Call $C \le \Ft^{s m}$ \emph{$s$-fold $d$-diagonal-coherent} if
+$d(C) \ge d$ and $|C \cap \Delta_m^{(s)}| = 2^{\kappa_2(m, \lceil d / s \rceil)}$,
+and let $\kappa_2^{(s,\mathrm{diag})}(m, d)$ denote the largest dimension of
+such a code. Combining the dual zero-sum fiber characterization with a
+self-contained constructive proof of Tannenbaum's zero-sum partition
+theorem~\cite{Tannenbaum1983} gives the exact dimension dichotomy and code
+count.
+
+\begin{theorem}[Complete resolution of Problem~6.31 for $s \ge 3$ and $d = 3$]\label{thm:p631}
+The following statements hold:
+\begin{enumerate}
+\item \emph{Intersection bound and full diagonal containment:} for all
+  $s \ge 1$, $m \ge 1$, $d \ge 0$, and $C \le \Ft^{s m}$ with $d(C) \ge d$, one
+  has $|C \cap \Delta_m^{(s)}| \le 2^{\kappa_2(m, \lceil d / s \rceil)}$. When
+  $s \ge 3$ and $d(C) \ge 3$, $C$ is $s$-fold $3$-diagonal-coherent if and only
+  if $\Delta_m^{(s)} \le C$.
+\item \emph{Zero-sum partitions and packings in $\Ft^r \setminus \{0\}$:} for
+  every $r \ge 2$ and any integers $n_1, \ldots, n_t \ge 3$ satisfying
+  $\sum_{i = 1}^t n_i = 2^r - 1$, the set $\Ft^r \setminus \{0\}$ partitions
+  into pairwise disjoint zero-sum subsets $B_1, \ldots, B_t$ with
+  $|B_i| = n_i$. Consequently, for all $s \ge 3$ and $m \ge 1$, there exist $m$
+  pairwise disjoint zero-sum $s$-subsets of $\Ft^r \setminus \{0\}$ if and only
+  if $s m \le 2^r - 1$ and $2^r - 1 - s m \notin \{1, 2\}$.
+\item \emph{Exact dimension dichotomy:} for all $s \ge 3$ and $m \ge 2$, let
+  $r_0 = \min\{r \ge 2 : s m \le 2^r - 1\}$ and
+  \[
+    r_*(s, m) = \begin{cases}
+      r_0 + 1 & \text{if } 2^{r_0} - 1 - s m \in \{1, 2\}, \\
+      r_0 & \text{otherwise.}
+    \end{cases}
+  \]
+  Then $\kappa_2(s m, 3) = s m - r_0$ and
+  $\kappa_2^{(s,\mathrm{diag})}(m, 3) = s m - r_*(s, m)$. Thus zero loss
+  $\kappa_2^{(s,\mathrm{diag})}(m, 3) = \kappa_2(s m, 3)$ holds if and only if
+  $2^{r_0} - 1 - s m \notin \{1, 2\}$, while
+  $2^{r_0} - 1 - s m \in \{1, 2\}$ forces an exact one-bit loss
+  $\kappa_2^{(s,\mathrm{diag})}(m, 3) + 1 = \kappa_2(s m, 3)$.
+\item \emph{Closed-form criteria for $s = 3$ and $s = 4$:} for every $m \ge 2$,
+  $\kappa_2^{(3,\mathrm{diag})}(m, 3) = \kappa_2(3 m, 3)$ holds if and only if
+  $3 m + 2$ is not of the form $2^{2 t + 1}$ with $t \ge 1$ (with a one-bit
+  loss precisely for
+  $m = (2^{2 t + 1} - 2) / 3 \in \{2, 10, 42, 170, \ldots\}$), whereas
+  $\kappa_2^{(4,\mathrm{diag})}(m, 3) = \kappa_2(4 m, 3)$ holds unconditionally
+  for all $m \ge 2$.
+\item \emph{Exact enumeration:} for all $s \ge 3$ and $m \ge 2$, with
+  $r_* = r_*(s, m)$, $|\GL_r(\Fq)| = \prod_{i = 0}^{r - 1} (q^r - q^i)$, and
+  $P(r_*, s, m)$ denoting the number of ordered $m$-tuples of pairwise disjoint
+  zero-sum $s$-subsets of $\Ft^{r_*} \setminus \{0\}$, the count $N^{(s)}(m)$
+  of extremal $s$-fold $3$-diagonal-coherent binary codes of length $s m$ and
+  dimension $s m - r_*$ satisfies
+  \[
+    N^{(s)}(m) \cdot |\GL_{r_*}(\Ft)| = (s!)^m\, P(r_*, s, m).
+  \]
+\end{enumerate}
+\end{theorem}
+
+Our fourth theorem resolves Problem~6.32 across all finite fields $\Fq$
+($q \ge 2$) and all $m \ge 2$. Define the complete-graph matching numbers
+$M_q(L, m)$ for integers $L, q, m \ge 0$ by $M_q(0, 0) = 1$, $M_q(0, m) = 0$
+for $m \ge 1$, and
+\[
+  M_q(L + 1, m) = \sum_{k = 0}^{\min(\lfloor q / 2 \rfloor, m)}
+    \frac{q!}{(q - 2 k)!\, 2^k\, k!}\, M_q(L, m - k),
+\]
+which counts $m$-edge matchings in the disjoint union $L K_q$ of $L$
+vertex-disjoint copies of $K_q$.
+
+\begin{theorem}[Complete resolution of Problem~6.32 over every finite field $\Fq$]\label{thm:p632}
+Let $\Fq$ be a finite field of order $q \ge 2$ and let $m \ge 2$.
+\begin{enumerate}
+\item \emph{Diagonal core classification and core-independence:} one has
+  $\kappa_q(m, 2) = m - 1$, and there are precisely $(q - 1)^{m - 1}$ linear
+  codes $T \le \Fq^m$ with $d(T) \ge 2$ and $\dim_{\Fq} T = m - 1$, namely the
+  full-support hyperplanes
+  $T_a = \{u \in \Fq^m : \sum_{j = 0}^{m - 1} a_j u_j = 0\}$ with
+  $a \in (\Fq^\times)^m$ normalized by $a_0 = 1$ (including
+  $E_m = T_{(1, \ldots, 1)}$). Every $3$-diagonal-coherent code
+  $C \le \Fq^{2 m}$ admits a unique $[m, m - 1, \ge 2]_q$ core $T$ with
+  $C \cap \Delta_m = \iota(T)$, and for every $d, k \ge 0$ the number of
+  $3$-diagonal-coherent codes $C \le \Fq^{2 m}$ with $d(C) \ge d$,
+  $\dim_{\Fq} C = k$, and $C \cap \Delta_m = \iota(T)$ is independent of $T$.
+\item \emph{Characteristic-parity no-loss dichotomy:} set
+  $r_0 = \min\{r \ge 2 : 2 m (q - 1) \le q^r - 1\}$ and
+  \[
+    r_*(q, m) = \begin{cases}
+      r_0 & \text{if } q \text{ is even, or } 2 m \le q^{r_0 - 1} - 1, \\
+      r_0 + 1 & \text{if } q \text{ is odd and } q^{r_0 - 1} \le 2 m.
+    \end{cases}
+  \]
+  Then $\kappa_q(2 m, 3) = 2 m - r_0$ and
+  $\kappa_q^{\mathrm{diag}}(m, 3) = 2 m - r_*(q, m)$. Hence zero loss
+  $\kappa_q^{\mathrm{diag}}(m, 3) = \kappa_q(2 m, 3)$ holds universally
+  whenever $q$ is even, while for odd $q \ge 3$ zero loss holds if and only if
+  $2 m \le q^{r_0 - 1} - 1$, and $q^{r_0 - 1} \le 2 m$ forces an exact
+  one-symbol loss $\kappa_q^{\mathrm{diag}}(m, 3) + 1 = \kappa_q(2 m, 3)$.
+\item \emph{Exact fixed-core and total enumeration:} with $r_* = r_*(q, m)$ and
+  $L = (q^{r_* - 1} - 1) / (q - 1)$, for every $[m, m - 1, \ge 2]_q$ core
+  $T \le \Fq^m$ the count $N_q(m; T)$ of extremal $3$-diagonal-coherent codes
+  $C \le \Fq^{2 m}$ of dimension $2 m - r_*$ with $C \cap \Delta_m = \iota(T)$,
+  and the total count $N_q^{\mathrm{tot}}(m)$ of extremal $3$-diagonal-coherent
+  codes of dimension $2 m - r_*$, satisfy
+  \begin{align*}
+    N_q(m; T) \cdot |\GL_{r_*}(\Fq)|
+      &= (q^{r_*} - 1)\, 2^m\, m!\, M_q(L, m), \\
+    N_q^{\mathrm{tot}}(m) \cdot |\GL_{r_*}(\Fq)|
+      &= (q - 1)^{m - 1} (q^{r_*} - 1)\, 2^m\, m!\, M_q(L, m).
+  \end{align*}
+  In particular, $M_2(L, m) = \binom{L}{m}$ (recovering
+  \cite[Theorem~6.7]{Kim2026}) and $M_3(L, m) = 3^m \binom{L}{m}$.
+\item \emph{Exact maximum-distance trichotomy:} every $3$-diagonal-coherent
+  code $C \le \Fq^{2 m}$ satisfies $d(C) \ge 3$ and does not satisfy
+  $d(C) \ge 5$, so its exact minimum distance is $3$ or $4$. An extremal
+  $3$-diagonal-coherent code $C \le \Fq^{2 m}$ of dimension
+  $\kappa_q^{\mathrm{diag}}(m, 3)$ attains $d(C) \ge 4$ if and only if one of
+  the following mutually exclusive conditions holds:
+  \begin{itemize}
+  \item $q = 2$ and $m = 2^k$ for some $k \ge 1$ (extended Hamming
+    $[2^{k + 1}, 2^{k + 1} - k - 2, 4]_2$ codes, recovering
+    \cite[Corollary~6.11]{Kim2026});
+  \item $q \ge 4$ is even and $m = q / 2 + 1$ (hyperoval
+    $[q + 2, q - 1, 4]_q$ maximum distance separable (MDS) codes with
+    $r_0 = r_* = 3$);
+  \item $q \ge 3$ is odd and $m = (q + 1) / 2$ (conic oval
+    $[q + 1, q - 2, 4]_q$ MDS codes in the one-symbol-loss regime
+    $r_0 = 2$, $r_* = 3$).
+  \end{itemize}
+  By part~(1), whenever such an extremal distance-$4$ code exists, the same
+  positive number exists for every fixed $[m, m - 1, 2]_q$ core $T \le \Fq^m$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Organization of the paper}\label{subsec:org}
+
+Section~\ref{sec:prelim} establishes the shared diagonal, code-modification,
+and parity-check orbit lemmas. Section~\ref{sec:p630} proves
+Theorem~\ref{thm:p630} and Proposition~\ref{prop:sfold-disproof}.
+Section~\ref{sec:noloss} proves Theorem~\ref{thm:noloss}.
+Section~\ref{sec:p631} proves Theorem~\ref{thm:p631} and tabulates exact
+small-parameter values of $N^{(s)}(m)$. Section~\ref{sec:p632} proves
+Theorem~\ref{thm:p632} and tabulates small-parameter counts and maximum
+distances across $q \in \{2, 3, 4, 5\}$. Section~\ref{sec:lean} summarizes the
+accompanying Lean~4 formalization and records the exact declaration
+correspondence.
+
+\section{Preliminaries: Diagonal Embeddings, Duality, and Parity-Check Orbits}\label{sec:prelim}
+
+Let $\Fq$ be a finite field of order $q \ge 2$, and index coordinates of
+$\Fq^n$ by $\{0, 1, \ldots, n - 1\}$ with standard basis
+$e_0, \ldots, e_{n - 1}$. For integers $s \ge 1$ and $m \ge 0$, define the
+$\Fq$-linear $s$-fold diagonal map $\iota_s : \Fq^m \to \Fq^{s m}$ by
+$(\iota_s(u))_i = u_{i \bmod m}$ for $0 \le i < s m$, and set
+$\Delta_m^{(s)} = \iota_s(\Fq^m)$; for $s = 2$ write $\iota = \iota_2$ and
+$\Delta_m = \Delta_m^{(2)}$. Writing each index uniquely as $i = a m + j$
+($0 \le a < s$, $0 \le j < m$) shows that $\iota_s$ is injective and satisfies
+$\wt(\iota_s(u)) = s\,\wt(u)$ for all $u \in \Fq^m$.
+
+\begin{lemma}[Diagonal preimage bound and coherence criterion]\label{lem:diag}
+Let $s \ge 1$, $m \ge 1$, $d \ge 0$, and $C \le \Fq^{s m}$.
+\begin{enumerate}
+\item Putting $T = \iota_s^{-1}(C) = \{u \in \Fq^m : \iota_s(u) \in C\}$, one
+  has $\iota_s(T) = C \cap \Delta_m^{(s)}$ and
+  $\dim_{\Fq}(C \cap \Delta_m^{(s)}) = \dim_{\Fq} T$. If $d(C) \ge d$, then
+  $d(T) \ge \lceil d / s \rceil = \lfloor (d + s - 1) / s \rfloor$, so
+  $\dim_{\Fq}(C \cap \Delta_m^{(s)}) \le \kappa_q(m, \lceil d / s \rceil)$ and
+  $|C \cap \Delta_m^{(s)}| \le q^{\kappa_q(m, \lceil d / s \rceil)}$.
+\item If $d(C) \ge d$ and $T_0 \le \Fq^m$ satisfies
+  $\dim_{\Fq} T_0 = \kappa_q(m, \lceil d / s \rceil)$ and
+  $\iota_s(T_0) \le C$, then $C \cap \Delta_m^{(s)} = \iota_s(T_0)$ and
+  $|C \cap \Delta_m^{(s)}| = q^{\kappa_q(m, \lceil d / s \rceil)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Equality $\iota_s(T) = C \cap \Delta_m^{(s)}$ holds by definition of
+$\Delta_m^{(s)}$, and injectivity of $\iota_s$ gives
+$\dim \iota_s(T) = \dim T$. For any nonzero $u \in T$,
+$\iota_s(u) \in C \setminus \{0\}$ gives
+$s\,\wt(u) = \wt(\iota_s(u)) \ge d$, whence $\wt(u) \ge \lceil d / s \rceil$,
+proving~(1). In~(2), $\iota_s(T_0) \le C \cap \Delta_m^{(s)}$ has dimension
+$\kappa_q(m, \lceil d / s \rceil) \ge \dim(C \cap \Delta_m^{(s)})$, forcing
+equality.
+\end{proof}
+
+\begin{lemma}[Basic parameter bounds and code modifications]\label{lem:modif}
+Let $\Fq$ be a finite field of order $q \ge 2$.
+\begin{enumerate}
+\item \emph{Elementary values:} $0 \le \kappa_q(n, d) \le n$;
+  $\kappa_q(n, d_2) \le \kappa_q(n, d_1)$ for $d_1 \le d_2$;
+  $\kappa_q(n, d) \ge 1$ for $1 \le d \le n$ (witnessed by $\Fq \mathbf{1}_n$,
+  where $\mathbf{1}_n = (1, \ldots, 1)$); $\kappa_q(n, d) = 0$ for $d > n$;
+  $\kappa_q(n, 1) = n$ for $n \ge 1$; and $\kappa_q(n, 2) = n - 1$ for
+  $n \ge 2$ (witnessed by the zero-sum hyperplane
+  $E_n = \{u \in \Fq^n : \sum_{i = 0}^{n - 1} u_i = 0\}$, since
+  $e_0 \in \Fq^n$ has weight $1$).
+\item \emph{Shortening:} $\kappa_q(n + t, d) \le \kappa_q(n, d) + t$ for all
+  $n, t, d \ge 0$, since for $C \le \Fq^{n + 1}$ with $d(C) \ge d$ the kernel
+  of $c \mapsto c_n$ on $C$ has dimension at least $\dim C - 1$ and embeds
+  weight-preservingly into $\Fq^n$.
+\item \emph{Binary parity modifications:} for all $n \ge 1$ and $t \ge 1$,
+  given $C \le \Ft^{n + 1}$ with $d(C) \ge 2 t$, puncturing the last coordinate
+  (injective since $2 t \ge 2$) gives $C' \le \Ft^n$ with $\dim C' = \dim C$
+  and $d(C') \ge 2 t - 1$, and appending the overall parity bit
+  $c_n = \sum_{i = 0}^{n - 1} c_i$ yields $E \le \Ft^{n + 1}$ with
+  $\dim E = \dim C$, $d(E) \ge 2 t$, and $\wt(c)$ even for all $c \in E$. Also,
+  for any $C \le \Ft^n$ with $d(C) \ge 2 t - 1$, the even subcode
+  $C \cap E_n$ satisfies $\dim(C \cap E_n) \ge \dim C - 1$ and
+  $d(C \cap E_n) \ge 2 t$.
+\item \emph{Binary residual code~\cite{Griesmer1960}:} if $C \le \Ft^n$ has
+  $d(C) \ge d$ and contains a nonzero codeword $c_0$ of weight
+  $w = \wt(c_0) < 2 d$, projecting $C$ onto the $n - w$ coordinates outside
+  $\supp(c_0)$ yields a binary linear code $R \le \Ft^{n - w}$ with
+  $\dim R = \dim C - 1$ and $d(R) \ge d - \lfloor w / 2 \rfloor$ (and in
+  particular $d(R) \ge \lceil d / 2 \rceil$ when $w = d$).
+\item \emph{Binary sphere-packing bound~\cite{Hamming1950}:} if $C \le \Ft^n$
+  has $d(C) \ge 2 e + 1$, then $\sum_{j = 0}^e \binom{n}{j} \le 2^{n - \dim C}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In~(4), let $\pi : C \to \Ft^{n - w}$ restrict to the complement of
+$\supp(c_0)$. For any $c \in C \setminus \{0, c_0\}$, writing
+$a = |\supp(c) \cap \supp(c_0)|$ and $b = \wt(\pi(c))$ gives
+$a + b = \wt(c) \ge d$ and $(w - a) + b = \wt(c + c_0) \ge d$, so
+$2 b \ge 2 d - w > 0$; thus $b \ge 1$ (giving $\ker \pi = \Ft c_0$ and
+$\dim R = \dim C - 1$) and $b \ge \lceil d - w / 2 \rceil = d - \lfloor w / 2 \rfloor$.
+In~(5), $(c, z) \mapsto c + z$ maps
+$C \times \{z \in \Ft^n : \wt(z) \le e\}$ injectively into $\Ft^n$ by the
+triangle inequality, so $2^{\dim C} \sum_{j = 0}^e \binom{n}{j} \le 2^n$.
+\end{proof}
+
+\begin{lemma}[Duality, parity-check representations, and $\GL_r(\Fq)$-quotients]\label{lem:pc}
+Let $\Fq$ be a finite field of order $q \ge 2$ and let $n, r \ge 0$.
+\begin{enumerate}
+\item Every $C \le \Fq^n$ satisfies $\dim C + \dim C^\perp = n$ and
+  $(C^\perp)^\perp = C$, and $(A + B)^\perp = A^\perp \cap B^\perp$ for all
+  $A, B \le \Fq^n$.
+\item For $h = (h_0, \ldots, h_{n - 1}) \in (\Fq^r)^n$, set
+  $\PC(h) = \{c \in \Fq^n : \sum_{i = 0}^{n - 1} c_i h_i = 0\} \le \Fq^n$. If
+  $\spn_{\Fq}\{h_0, \ldots, h_{n - 1}\} = \Fq^r$, then $\dim \PC(h) = n - r$;
+  conversely, every $C \le \Fq^n$ with $r = n - \dim C$ equals $\PC(h)$ for a
+  spanning family $h \in (\Fq^r)^n$. Moreover, $d(\PC(h)) \ge 3$ holds if and
+  only if every $h_i$ is nonzero and $h_i \notin \Fq h_j$ for all $i \neq j$,
+  and $d(\PC(h)) \ge 4$ holds if and only if in addition no three columns with
+  distinct indices are $\Fq$-linearly dependent.
+\item One has $|\GL_r(\Fq)| = \prod_{i = 0}^{r - 1} (q^r - q^i)$. If
+  $\mathcal{P} \subseteq (\Fq^r)^n$ consists of spanning families and is
+  invariant under $h \mapsto g \circ h$ for all $g \in \GL_r(\Fq)$, and
+  $\mathcal{Q} = \{\PC(h) : h \in \mathcal{P}\}$, then
+  $|\mathcal{Q}| \cdot |\GL_r(\Fq)| = |\mathcal{P}|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Statement~(1) follows from nondegeneracy of $\langle \cdot, \cdot \rangle$ and
+rank-nullity. In~(2), $\PC(h)$ is the kernel of the surjective map
+$c \mapsto \sum_i c_i h_i$ when the $h_i$ span $\Fq^r$; conversely, assembling
+a basis $b^{(0)}, \ldots, b^{(r - 1)}$ of $C^\perp$ via $(h_i)_t = b^{(t)}_i$
+gives $\PC(h) = (C^\perp)^\perp = C$ with linearly independent rows and hence
+spanning columns. The criteria for $d(\PC(h)) \ge 3$ and $d(\PC(h)) \ge 4$
+express the absence of nonzero codewords of weight at most $2$ and $3$.
+In~(3), induction on $k \le r$ shows that the number of linearly independent
+$k$-tuples in $\Fq^r$ equals $\prod_{i = 0}^{k - 1} (q^r - q^i)$, giving
+$|\GL_r(\Fq)|$ at $k = r$. Fixing a representative $h^{(C)} \in \mathcal{P}$
+for each $C \in \mathcal{Q}$, the map $(C, g) \mapsto g \circ h^{(C)}$ sends
+$\mathcal{Q} \times \GL_r(\Fq)$ into $\mathcal{P}$ with
+$\PC(g \circ h^{(C)}) = C$. It is injective since
+$g_1 \circ h^{(C_1)} = g_2 \circ h^{(C_2)}$ gives $C_1 = C_2$ and then
+$g_1 = g_2$ on $\spn\{h^{(C_1)}_i\} = \Fq^r$, and surjective since for any
+$h \in \mathcal{P}$ with $C = \PC(h)$, the injective row maps
+$\rho_h, \rho_{h^{(C)}} : \Fq^r \to \Fq^n$,
+$(\rho_h(w))_i = \sum_{t = 0}^{r - 1} w_t (h_i)_t$, both have image $C^\perp$,
+so $\tau = \rho_{h^{(C)}}^{-1} \circ \rho_h \in \GL_r(\Fq)$ and
+$(g(v))_t = \sum_{u = 0}^{r - 1} (\tau(e_t))_u v_u$ satisfy
+$g(h^{(C)}_i) = h_i$ for all $0 \le i < n$.
+\end{proof}
+
+For integers $q \ge 2$ and $n \ge 1$, define the \emph{Hamming redundancy}
+$r_0(q, n) = \min\{r \ge 2 : n (q - 1) \le q^r - 1\}$, so $r_0(q, n) \ge 2$,
+$n (q - 1) \le q^{r_0(q, n)} - 1$, and $q^{r_0(q, n) - 1} - 1 < n (q - 1)$
+whenever $r_0(q, n) \ge 3$. For a $d$-dimensional $\Fq$-vector space $V$, the
+projective space $\PG(V)$ of $1$-dimensional subspaces has cardinality
+$|\PG(V)| = (q^d - 1) / (q - 1)$. Consequently, for every $n \ge 3$ and
+$r = r_0(q, n)$, choosing nonzero generators of $n \le |\PG(\Fq^r)|$ distinct
+lines yields a spanning family (for $r = 2$ since $n \ge 3 > 1$, and for
+$r \ge 3$ since $n > |\PG(\Fq^{r - 1})|$) and a code $\PC(h)$ of dimension
+$n - r$ with $d(\PC(h)) \ge 3$, matching the $q$-ary sphere-packing bound
+$1 + n (q - 1) \le q^{n - \dim C}$, so
+$\kappa_q(n, 3) = n - r_0(q, n)$~\cite{Hamming1950,HuffmanPless2003}.
+
+\section{Dual Sphere-Packing Obstruction and Refutation of Problem 6.30}\label{sec:p630}
+
+\subsection{The general dual sphere-packing bound}\label{subsec:dual}
+
+\begin{proof}[Proof of Theorem~\ref{thm:p630}(1)]
+Let $m, e \ge 0$ and let $C \le \Ft^{2 m}$ satisfy $d(C^\perp) \ge 4 e + 1$.
+Over $\Ft$, the diagonal $\Delta_m = \iota(\Ft^m)$ satisfies
+$\Delta_m^\perp = \Delta_m$, because
+$\langle \iota(u), \iota(v) \rangle = \sum_{j = 0}^{m - 1} (u_j v_j + u_j v_j) = 0$
+gives $\Delta_m \le \Delta_m^\perp$ and
+$\dim \Delta_m^\perp = 2 m - m = \dim \Delta_m$. Put
+$U = \iota^{-1}(C^\perp) \le \Ft^m$. By injectivity of $\iota$,
+Lemma~\ref{lem:pc}(1), and $\dim(C + \Delta_m) = \dim C + m - \dim(C \cap \Delta_m)$,
+\[
+  \dim U = \dim(C^\perp \cap \Delta_m)
+  = \dim(C^\perp \cap \Delta_m^\perp)
+  = \dim\bigl((C + \Delta_m)^\perp\bigr)
+  = 2 m - \dim(C + \Delta_m),
+\]
+so $m - \dim U = \dim C - \dim(C \cap \Delta_m)$. For every nonzero $u \in U$,
+$\iota(u) \in C^\perp \setminus \{0\}$ gives
+$2\,\wt(u) = \wt(\iota(u)) \ge 4 e + 1$ and hence $\wt(u) \ge 2 e + 1$.
+Applying Lemma~\ref{lem:modif}(5) to $U \le \Ft^m$ gives
+$\sum_{j = 0}^e \binom{m}{j} \le 2^{m - \dim U} = 2^{\dim C - \dim(C \cap \Delta_m)}$.
+\end{proof}
+
+\subsection{\texorpdfstring{Krawtchouk moments and the exact values $\kappa_2(16, 6) = 7$ and $\kappa_2(28, 12) = 7$}{Krawtchouk moments and the exact values kappa\_2(16, 6) = 7 and kappa\_2(28, 12) = 7}}\label{subsec:krawtchouk}
+
+For each $y \in \Ft^n$, define $\chi_y : \Ft^n \to \{\pm 1\} \subset \mathbb{Z}$
+by $\chi_y(c) = 1$ if $\langle c, y \rangle = 0$ and $\chi_y(c) = -1$ if
+$\langle c, y \rangle = 1$, so $\chi_y(c + c') = \chi_y(c) \chi_y(c')$ and
+$\chi_{y + y'}(c) = \chi_y(c) \chi_{y'}(c)$. For every linear code
+$E \le \Ft^n$, character orthogonality gives $\sum_{c \in E} \chi_y(c) = |E|$
+if $y \in E^\perp$ and $0$ otherwise (if $\langle c_*, y \rangle = 1$ for
+$c_* \in E$, translating $c \mapsto c + c_*$ negates the sum); in particular
+$\sum_{c \in E} \chi_y(c) \ge 0$ for all $y \in \Ft^n$. This yields the first
+three Delsarte--MacWilliams--Krawtchouk
+inequalities~\cite{Delsarte1976,MacWilliams1963} directly.
+
+\begin{lemma}[First three discrete Krawtchouk moment inequalities]\label{lem:kraw}
+For every binary linear code $E \le \Ft^n$, setting
+$z(c) = n - 2\,\wt(c) \in \mathbb{Z}$, one has
+\[
+  \sum_{c \in E} z(c) \ge 0, \qquad
+  \sum_{c \in E} \bigl(z(c)^2 - n\bigr) \ge 0, \qquad
+  \sum_{c \in E} \bigl(z(c)^3 - (3 n - 2) z(c)\bigr) \ge 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $\varepsilon_i(c) = \chi_{e_i}(c) \in \{\pm 1\}$, so
+$\sum_{i = 0}^{n - 1} \varepsilon_i(c) = z(c)$ and $\varepsilon_i(c)^2 = 1$.
+Then $\sum_{c \in E} z(c) = \sum_{i = 0}^{n - 1} \sum_{c \in E} \chi_{e_i}(c) \ge 0$.
+Next, $z(c)^2 = \sum_i \varepsilon_i(c)^2 + \sum_{i \neq j}
+\varepsilon_i(c) \varepsilon_j(c) = n + \sum_{i \neq j} \chi_{e_i + e_j}(c)$,
+and summing over $c \in E$ gives
+$\sum_{c \in E} (z(c)^2 - n) = \sum_{i \neq j} \sum_{c \in E}
+\chi_{e_i + e_j}(c) \ge 0$.
+Finally, partitioning $\{0, \ldots, n - 1\}^3$ into the $n$ triples $i = j = k$
+(contributing $z(c)$), the three sets of triples with two equal indices (each
+contributing $(n - 1) z(c)$, total $3 (n - 1) z(c)$), and triples $(i, j, k)$
+of pairwise distinct indices yields
+\[
+  z(c)^3 - (3 n - 2) z(c)
+  = \sum_{\text{distinct } i, j, k} \chi_{e_i + e_j + e_k}(c),
+\]
+whose sum over $c \in E$ is nonnegative.
+\end{proof}
+
+\begin{proposition}[Exact optimal dimension $\kappa_2(16, 6) = 7$]\label{prop:k16-6}
+One has $\kappa_2(13, 6) \le 4$ and $\kappa_2(16, 6) = 7$.
+\end{proposition}
+
+\begin{proof}
+Suppose there exists a $[13, 5, \ge 6]_2$ binary linear code, and replace it
+via Lemma~\ref{lem:modif}(3) by an even-weight $[13, 5, \ge 6]_2$ code
+$E \le \Ft^{13}$, so $|E| = 32$ and every nonzero $c \in E$ has
+$\wt(c) \in \{6, 8, 10, 12\}$. Set $z(c) = 13 - 2\,\wt(c)$ and
+$P_{13}(c) = (z(c) - 1)(z(c) + 3)$. If $\wt(c) = 10 < 12$,
+Lemma~\ref{lem:modif}(4) produces a residual code $R \le \Ft^3$ of dimension
+$4 > 3$, impossible. If $\wt(c) = 12$, let $j_0$ be the unique index with
+$c_{j_0} = 0$, and put $U = \{x \in E : x_{j_0} = 0\}$, so $\dim U \ge 4$ and
+$c \in U$. Deleting coordinate $j_0$ identifies $U$ with an even-weight code in
+$\Ft^{12}$ of dimension at least $4$, minimum distance at least $6$, and
+containing $\mathbf{1}_{12}$. Every $x \in U \setminus \{0, \mathbf{1}_{12}\}$
+satisfies $\wt(x) \ge 6$ and $12 - \wt(x) = \wt(x + \mathbf{1}_{12}) \ge 6$,
+forcing $\wt(x) = 6$. Choosing $u \in U \setminus \{0, \mathbf{1}_{12}\}$, the
+residual code $R_u \le \Ft^6$ outside $\supp(u)$ has $\dim R_u \ge 3$,
+$d(R_u) \ge 3$, and contains $\mathbf{1}_6$; any subspace $R_0 \le R_u$
+complementary to $\Ft \mathbf{1}_6$ has $\dim R_0 \ge 2$ with every nonzero
+$y \in R_0$ of weight $3$, so for linearly independent $y_1, y_2 \in R_0$ the
+identity $3 = \wt(y_1 + y_2) = 6 - 2 |\supp(y_1) \cap \supp(y_2)|$ violates
+parity. Hence every nonzero $c \in E$ has $\wt(c) \in \{6, 8\}$, so
+$z(c) \in \{1, -3\}$ and $P_{13}(c) = 0$. Thus
+$\sum_{c \in E} P_{13}(c) = P_{13}(0) = 12 \cdot 16 = 192$, whereas
+$P_{13}(c) = (z(c)^2 - 13) + 2 z(c) + 10$ and Lemma~\ref{lem:kraw} give
+$\sum_{c \in E} P_{13}(c) \ge 10 |E| = 320 > 192$, a contradiction. Therefore
+$\kappa_2(13, 6) \le 4$, and Lemma~\ref{lem:modif}(2) gives
+$\kappa_2(16, 6) \le \kappa_2(13, 6) + 3 \le 7$.
+
+For the lower bound, fix a bijection $\alpha : \{0, \ldots, 15\} \to \mathbb{F}_{2^4}$
+and define the $\Ft$-linear extended double-error-correcting BCH syndrome
+map~\cite{BoseRayChaudhuri1960}
+\[
+  \sigma : \Ft^{16} \to \Ft \times \mathbb{F}_{2^4} \times \mathbb{F}_{2^4},
+  \qquad
+  \sigma(c) = \biggl(\sum_{i = 0}^{15} c_i,\ \sum_{i = 0}^{15} c_i \alpha(i),\
+    \sum_{i = 0}^{15} c_i \alpha(i)^3\biggr).
+\]
+Since $\dim_{\Ft}(\Ft \times \mathbb{F}_{2^4} \times \mathbb{F}_{2^4}) = 9$,
+$B = \ker \sigma \le \Ft^{16}$ satisfies $\dim B \ge 7$. For any nonzero
+$c \in B$, the support image $S = \{\alpha(i) : c_i = 1\} \subseteq \mathbb{F}_{2^4}$
+has even size $|S| = \wt(c) \ge 1$, so $\sum_{x \in S} 1 = 0$,
+$\sum_{x \in S} x = 0$, $\sum_{x \in S} x^2 = (\sum_{x \in S} x)^2 = 0$, and
+$\sum_{x \in S} x^3 = 0$, giving $\sum_{x \in S} f(x) = 0$ for every polynomial
+$f \in \mathbb{F}_{2^4}[X]$ of degree at most $3$. If $|S| \le 4$, picking
+$x_0 \in S$ and setting $f(X) = \prod_{y \in S \setminus \{x_0\}} (X - y)$ of
+degree $|S| - 1 \le 3$ yields
+$0 = \sum_{x \in S} f(x) = \prod_{y \in S \setminus \{x_0\}} (x_0 - y) \neq 0$,
+impossible. By evenness, $\wt(c) \ge 6$, so $d(B) \ge 6$ and
+$\kappa_2(16, 6) = 7$.
+\end{proof}
+
+\begin{proposition}[Cubic Krawtchouk upper bound $\kappa_2(28, 12) \le 7$]\label{prop:k28-12}
+One has $\kappa_2(28, 12) \le 7$ and $\kappa_2(32, 12) \le 11$.
+\end{proposition}
+
+\begin{proof}
+Suppose there exists a $[28, 8, \ge 12]_2$ code, and replace it via
+Lemma~\ref{lem:modif}(3) by an even-weight $[28, 8, \ge 12]_2$ code
+$E \le \Ft^{28}$ with $|E| = 256$. Every nonzero $c \in E$ has even weight
+$w = \wt(c) \in \{12, 14, \ldots, 28\}$. Two weights are excluded by
+Lemma~\ref{lem:modif}(4): if $w = 14$, the residual code $R \le \Ft^{14}$ has
+$\dim R = 7$ and $d(R) \ge 5$, so $R \cap E_{14}$ has dimension at least $6$
+and $d(R \cap E_{14}) \ge 6$, contradicting
+$\kappa_2(14, 6) \le \kappa_2(13, 6) + 1 \le 5$ from
+Proposition~\ref{prop:k16-6}; if $w = 18$, the residual code $R \le \Ft^{10}$
+has $\dim R = 7$ and $d(R) \ge 3$, contradicting $1 + 10 \le 2^{10 - 7} = 8$
+(Lemma~\ref{lem:modif}(5)). Hence $w \in \{12, 16, 20, 22, 24, 26, 28\}$ and
+$z(c) = 28 - 2 w \in \{4, -4, -12, -16, -20, -24, -28\}$. Put
+\[
+  P_{28}(c) = \bigl(z(c) - 4\bigr)\bigl(z(c) + 4\bigr)\bigl(z(c) + 12\bigr)
+  = z(c)^3 + 12 z(c)^2 - 16 z(c) - 192.
+\]
+Then $P_{28}(c) = 0$ for $w \in \{12, 16, 20\}$ and $P_{28}(c) < 0$ for
+$w \in \{22, 24, 26, 28\}$, while $P_{28}(0) = 24 \cdot 32 \cdot 40 = 30720$,
+giving $\sum_{c \in E} P_{28}(c) \le 30720$. Writing
+\[
+  P_{28}(c) = \bigl(z(c)^3 - 82 z(c)\bigr) + 12 \bigl(z(c)^2 - 28\bigr)
+    + 66 z(c) + 144
+\]
+and applying Lemma~\ref{lem:kraw} yields
+$\sum_{c \in E} P_{28}(c) \ge 144 |E| = 36864 > 30720$, a contradiction. Thus
+$\kappa_2(28, 12) \le 7$, and Lemma~\ref{lem:modif}(2) gives
+$\kappa_2(32, 12) \le \kappa_2(28, 12) + 4 \le 11$.
+\end{proof}
+
+\subsection{\texorpdfstring{Extended Gold codes, maximum diagonal intersection, and Theorem~\ref{thm:p630}}{Extended Gold codes, maximum diagonal intersection, and Theorem 1.1}}\label{subsec:gold}
+
+For any integer $r \ge 1$, set $L = \mathbb{F}_{2^r}$ and define the absolute
+trace $\Tr_r : L \to \Ft$ by $\Tr_r(x) = \sum_{i = 0}^{r - 1} x^{2^i}$. Since
+$x^{2^r} = x$ and squaring is additive on $L$, $\Tr_r(x)^2 = \Tr_r(x^2) = \Tr_r(x)$,
+so $\Tr_r$ is an $\Ft$-linear functional taking values in $\Ft$ with
+$\Tr_r(x^2) = \Tr_r(x)$, and it is nonzero because $\sum_{i = 0}^{r - 1} X^{2^i}$
+has degree $2^{r - 1} < 2^r$. When $r = 2 t + 1$ is odd, $\Tr_r(1) = 1$, and
+$H = \ker \Tr_r \le L$ has cardinality $2^{2 t}$ with $1 \notin H$.
+
+\begin{proposition}[Extended Gold codes and exact parameters at lengths $32$ and $28$~\cite{Gold1968}]\label{prop:gold}
+Let $t \ge 1$, set $r = 2 t + 1$ and $L = \mathbb{F}_{2^r}$, and fix any
+bijection $\alpha : \{0, \ldots, 2^r - 1\} \to L$. Define the $\Ft$-linear
+evaluation map
+\[
+  \gamma_t : L \times L \times \Ft \to \Ft^{2^r},
+  \qquad
+  \bigl(\gamma_t(a, b, \varepsilon)\bigr)_i
+    = \Tr_r\bigl(a\,\alpha(i) + b\,\alpha(i)^3\bigr) + \varepsilon.
+\]
+Then $\gamma_t$ is injective and $G_t = \im(\gamma_t)$ has dimension $4 t + 3$
+and minimum distance at least $2^{2 t} - 2^t$. In particular,
+$\kappa_2(32, 12) = 11$ and $\kappa_2(28, 12) = 7$.
+\end{proposition}
+
+\begin{proof}
+If $v \in L$ satisfies $v^4 = v$, then $v^{2^{2 j}} = v$ for all $j \ge 0$ by
+induction, so $v^2 = (v^{2^{2 t + 1}})^2 = v^{2^{2(t + 1)}} = v$ and
+$v \in \{0, 1\}$. Take any nonzero $(a, b, \varepsilon) \in L \times L \times \Ft$,
+put $f(x) = \Tr_r(a x + b x^3) + \varepsilon$, and set
+$W = \sum_{x \in L} (-1)^{f(x)} \in \mathbb{Z}$, so
+$2\,\wt(\gamma_t(a, b, \varepsilon)) = 2^r - W$. If $a = b = 0$, then
+$\varepsilon = 1$ and $\wt(\gamma_t(0, 0, 1)) = 2^r > 2^{2 t} - 2^t$. If
+$b = 0$ and $a \neq 0$, then $x \mapsto \Tr_r(a x)$ is surjective onto $\Ft$,
+giving $W = 0$ and $\wt(\gamma_t(a, 0, \varepsilon)) = 2^{2 t} > 2^{2 t} - 2^t$.
+Assume $b \neq 0$. Expanding $W^2 = \sum_{u \in L} \sum_{x \in L} (-1)^{f(x) + f(x + u)}$
+via $(x + u)^3 = x^3 + u x^2 + u^2 x + u^3$,
+$\Tr_r(b u x^2) = \Tr_r(b^2 u^2 x^4)$, and
+$\Tr_r(b u^2 x) = \Tr_r(b^4 u^8 x^4)$ yields
+\[
+  f(x) + f(x + u) = \Tr_r(a u + b u^3) + \Tr_r\bigl(x^4 (b u + b^2 u^4)^2\bigr).
+\]
+Since $x \mapsto x^4$ permutes $L$, the inner sum equals $2^r$ when
+$u \in K_b = \{u \in L : b u + b^2 u^4 = 0\}$ and $0$ otherwise. If
+$u_0 \in K_b \setminus \{0\}$, then $b u_0^3 = 1$, and for any $u \in K_b$ the
+ratio $v = u u_0^{-1}$ satisfies $b u_0 (v + v^4) = 0$, hence $v \in \{0, 1\}$;
+thus $|K_b| \le 2$ and
+\[
+  W^2 = 2^r \sum_{u \in K_b} (-1)^{\Tr_r(a u + b u^3)}
+  \le 2^r |K_b| \le 2^{2 t + 2} = (2^{t + 1})^2.
+\]
+Therefore $W \le 2^{t + 1}$ and
+$\wt(\gamma_t(a, b, \varepsilon)) = (2^{2 t + 1} - W) / 2 \ge 2^{2 t} - 2^t \ge 2$,
+so $\gamma_t$ is injective and $\dim_{\Ft} G_t = 2 r + 1 = 4 t + 3$. Taking
+$t = 2$ gives a $[32, 11, \ge 12]_2$ code, so Proposition~\ref{prop:k28-12}
+forces $\kappa_2(32, 12) = 11$, and then
+$11 = \kappa_2(32, 12) \le \kappa_2(28, 12) + 4 \le 11$ gives
+$\kappa_2(28, 12) = 7$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:p630}(2)--(4)]
+Part~(2) combines Propositions~\ref{prop:k16-6}, \ref{prop:k28-12},
+and~\ref{prop:gold}.
+
+For part~(3), let $C \le \Ft^{32}$ satisfy $d(C) \ge 12$ and $\dim C = 11$. If
+$C^\perp$ contained a nonzero vector $y$ with $1 \le \wt(y) \le 4$, choosing
+$i_* \in \supp(y)$ and extending $\supp(y)$ to a $4$-subset
+$J \subseteq \{0, \ldots, 31\}$, the subspace
+$C_0 = \{c \in C : c_i = 0 \text{ for all } i \in J \setminus \{i_*\}\}$ has
+dimension at least $8$, and $\langle c, y \rangle = 0$ forces $c_{i_*} = 0$ on
+$C_0$, embedding $C_0$ as a $[28, \ge 8, \ge 12]_2$ code and contradicting
+$\kappa_2(28, 12) = 7$. Hence $d(C^\perp) \ge 5$. Theorem~\ref{thm:p630}(1) at
+$m = 16$ and $e = 1$ gives $17 = 1 + 16 \le 2^{11 - \dim(C \cap \Delta_{16})}$,
+so $\dim(C \cap \Delta_{16}) \le 6$ and $|C \cap \Delta_{16}| \le 64$.
+
+To attain equality, put $L = \mathbb{F}_{2^5}$ and $H = \ker \Tr_5$
+($|H| = 16$, $\Tr_5(1) = 1$), fix a bijection $\eta : \{0, \ldots, 15\} \to H$,
+and define $\alpha : \{0, \ldots, 31\} \to L$ by $\alpha(j) = \eta(j)$ and
+$\alpha(16 + j) = \eta(j) + 1$ ($0 \le j < 16$). By
+Proposition~\ref{prop:gold}, $G = \im(\gamma_2)$ is a $[32, 11, \ge 12]_2$
+code. Since $(x + 1)^3 = x^3 + x^2 + x + 1$ and $\Tr_5(b x) = \Tr_5(b^2 x^2)$,
+we have $\gamma_2(a, b, \varepsilon) \in \Delta_{16}$ if and only if
+\[
+  \Tr_5(a + b) + \Tr_5\bigl(x^2 (b + b^2)\bigr) = 0
+  \qquad \text{for all } x \in H.
+\]
+This holds whenever $b \in \{0, 1\}$ and $\Tr_5(a + b) = 0$. Conversely,
+evaluating at $x = 0 \in H$ forces $\Tr_5(a + b) = 0$ and then
+$\Tr_5(x^2 (b + b^2)) = 0$ for all $x \in H$; since $x \mapsto x^2$ permutes
+$H$, $\Tr_5(b + b^2) = 0$, and $L = H \oplus \Ft$, one gets
+$\Tr_5((b + b^2) y) = 0$ for all $y \in L$, forcing $b + b^2 = 0$ (else
+$y = (b + b^2)^{-1}$ gives $\Tr_5(1) = 0$) and $b \in \{0, 1\}$. The map
+$(h, b, \varepsilon) \mapsto (h + b, b, \varepsilon)$ is a bijection from
+$H \times \{0, 1\} \times \Ft$ onto the valid parameters, giving
+$|G \cap \Delta_{16}| = 16 \cdot 2 \cdot 2 = 64$.
+
+For part~(4), $\lceil 12 / 2 \rceil = 6$ and $\kappa_2(16, 6) = 7$, so every
+$12$-diagonal-coherent code $C \le \Ft^{32}$ satisfies
+$|C \cap \Delta_{16}| = 2^7 = 128 > 64$, implying $\dim C \neq 11$ by part~(3)
+and $\kappa_2^{\mathrm{diag}}(16, 12) \le 10$. Applying the Plotkin map
+$(u, v) \mapsto (u, u + v)$ of Subsection~\ref{subsec:high} to the
+$[16, 7, \ge 6]_2$ code $B$ of Proposition~\ref{prop:k16-6} and
+$\Ft \mathbf{1}_{16}$ produces a $12$-diagonal-coherent $[32, 8, \ge 12]_2$
+code, so $\kappa_2^{\mathrm{diag}}(16, 12) \ge 8$. The pair $(m, d) = (16, 12)$
+(recorded in Table~\ref{tab:gold}) therefore refutes Problem~6.30 across both
+$1 \le d \le 2 m$ and $3 \le d \le 2 m$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Trace-hyperplane-ordered extended Gold codes for $t \in \{1, 2, 3\}$.}\label{tab:gold}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$t$ & Length $2 m = 2^{2 t + 1}$ & Extended Gold code & Trace-paired $|G_t \cap \Delta_m|$ & Required core size \\
+\midrule
+$1$ & $8$ ($m = 4$) & $[8, 7, 2]_2$ & $2^4 = 16$ & $2^{\kappa_2(4, 1)} = 16$ \\
+$2$ & $32$ ($m = 16$) & $[32, 11, 12]_2$ (optimal) & $2^6 = 64$ (sharp max) & $2^{\kappa_2(16, 6)} = 128$ \\
+$3$ & $128$ ($m = 64$) & $[128, 15, 56]_2$ & $2^8 = 256$ & $2^{\kappa_2(64, 28)}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The $s$-fold analogue of Problem~6.30 also fails for every $s \ge 3$ already at
+$m = 2$.
+
+\begin{proposition}[Failure of the $s$-fold analogue of Problem~6.30 for every $s \ge 3$]\label{prop:sfold-disproof}
+For every integer $s \ge 3$, setting $m = 2$ and $d = \lfloor 4 s / 3 \rfloor$
+(so $4 \le s + 1 \le d \le 2 s$), one has
+$\kappa_2^{(s,\mathrm{diag})}(2, d) = 1 < 2 = \kappa_2(2 s, d)$.
+\end{proposition}
+
+\begin{proof}
+Partition $\{0, \ldots, 2 s - 1\}$ into three disjoint blocks $I_1, I_2, I_3$
+of sizes $q_1 = \lfloor 2 s / 3 \rfloor$, $q_2 = \lfloor (2 s + 1) / 3 \rfloor$,
+and $q_3 = 2 s - q_1 - q_2$, so $2 \le q_1 \le q_2 \le q_3$ and
+$q_1 + q_2 = \lfloor 4 s / 3 \rfloor = d$ (across $2 s \equiv 0, 1, 2 \pmod 3$).
+The indicators $\mathbf{1}_{I_1 \cup I_2}$ and $\mathbf{1}_{I_2 \cup I_3}$ span
+a $2$-dimensional code in $\Ft^{2 s}$ with nonzero weights
+$q_1 + q_2, q_2 + q_3, q_1 + q_3 \ge d$, whereas any $3$-dimensional code in
+$\Ft^{2 s}$ has total weight at most $4 \cdot 2 s = 8 s < 7 d$, giving
+$\kappa_2(2 s, d) = 2$. Meanwhile $\lceil d / s \rceil = 2$ and
+$\kappa_2(2, 2) = 1$ with unique $[2, 1, 2]_2$ core $E_2 = \Ft (1, 1)$, so
+every $s$-fold $d$-diagonal-coherent code $C \le \Ft^{2 s}$ contains
+$\iota_s(1, 1) = \mathbf{1}_{2 s}$; if $\dim C \ge 2$, any
+$w \in C \setminus \{0, \mathbf{1}_{2 s}\}$ satisfies
+$2 (s + 1) \le 2 d \le \wt(w) + \wt(w + \mathbf{1}_{2 s}) = 2 s$, impossible.
+Hence $\kappa_2^{(s,\mathrm{diag})}(2, d) = 1$.
+\end{proof}
+
+\section{Sharp Positive Regimes and Sandwich Bounds for Problem 6.30}\label{sec:noloss}
+
+\subsection{\texorpdfstring{Exact $d = 4$ formula and universal low-distance zero loss}{Exact d = 4 formula and universal low-distance zero loss}}\label{subsec:d4}
+
+\begin{proof}[Proof of Theorem~\ref{thm:noloss}(1)--(2)]
+Let $m \ge 2$, put $r_0 = r_0(2, 2 m - 1) = \min\{r \ge 2 : 2 m - 1 \le 2^r - 1\}$,
+and set $r_4 = r_0 + 1 \ge 3$. Since $2 m - 1 \ge 3$, we have
+$2^{r_0 - 1} \le 2 m - 1 \le 2^{r_0} - 1$, hence $2^{r_0 - 1} < 2 m \le 2^{r_0}$
+and $m \le 2^{r_0 - 1}$.
+
+For any $C \le \Ft^{2 m}$ with $d(C) \ge 4$, puncturing the last coordinate
+embeds $C$ into $\Ft^{2 m - 1}$ with minimum distance at least $3$;
+Lemma~\ref{lem:modif}(5) yields $2 m = 1 + (2 m - 1) \le 2^{2 m - 1 - \dim C}$,
+so $2 m - 1 - \dim C \ge r_0$ and $\kappa_2(2 m, 4) \le 2 m - r_4$. For every
+$4$-diagonal-coherent code $C \le \Ft^{2 m}$, $T = \iota^{-1}(C) \le \Ft^m$ has
+$d(T) \ge 2$ and $\dim T = \kappa_2(m, 2) = m - 1$, so the unique nonzero
+vector of $T^\perp$ is $\mathbf{1}_m$ (otherwise some weight-$1$ vector $e_j$
+lies in $T$), giving $T = E_m$ and $C \cap \Delta_m = \iota(E_m)$.
+
+Conversely, in the affine slice
+$A = \{x \in \Ft^{r_4} : x_0 = 1,\ x_1 = 0\}$ of cardinality
+$2^{r_4 - 2} = 2^{r_0 - 1} \ge m$, choose $m$ distinct vectors
+$b^{(0)}, \ldots, b^{(m - 1)} \in A$ and define $h \in (\Ft^{r_4})^{2 m}$ by
+$h_j = b^{(j)}$ and $h_{m + j} = b^{(j)} + e_1$ ($0 \le j < m$). Then
+$C = \PC(h)$ has $\dim C \ge 2 m - r_4$. Every $h_i$ has $(h_i)_0 = 1$ (so no
+column is zero and no three sum to $0$), and $(h_i)_1$ separates $i < m$ from
+$i \ge m$ (so all $2 m$ columns are distinct), giving $d(C) \ge 4$ by
+Lemma~\ref{lem:pc}(2). Since $h_j + h_{m + j} = e_1$ for all $j$, every
+$u \in E_m$ satisfies $\sum_{j = 0}^{m - 1} u_j (h_j + h_{m + j}) = 0$, so
+$\iota(E_m) \le C$. Lemma~\ref{lem:diag}(2) shows that $C$ is
+$4$-diagonal-coherent, proving~(1).
+
+For~(2), take $m \ge 2$ and $d \in \{1, 2, 3, 4\}$. At $d = 1$, $\Ft^{2 m}$ is
+$1$-diagonal-coherent of dimension $2 m = \kappa_2(2 m, 1)$. At $d = 2$,
+$E_{2 m}$ contains $\Delta_m$ and has dimension $2 m - 1 = \kappa_2(2 m, 2)$.
+At $d = 3$ \cite[Theorem~6.6]{Kim2026}, set $r = r_0(2, 2 m) \ge 3$ (so
+$m \le 2^{r - 1} - 1$), choose $m$ distinct vectors
+$b^{(0)}, \ldots, b^{(m - 1)} \in \{x \in \Ft^r : x_0 = 0,\ x \neq 0\}$, and
+put $h_j = b^{(j)}$, $h_{m + j} = b^{(j)} + e_0$, making $\PC(h)$
+$3$-diagonal-coherent of dimension $2 m - r = \kappa_2(2 m, 3)$. At $d = 4$,
+apply~(1).
+\end{proof}
+
+\subsection{High-distance zero loss, one-bit gap criterion, and sandwich bounds}\label{subsec:high}
+
+For binary codes $T, V \le \Ft^m$ with $d(T) \ge \lceil d / 2 \rceil$ and
+$d(V) \ge d$, the injective Plotkin map~\cite{Plotkin1960}
+$\Phi : T \times V \to \Ft^{2 m}$, $\Phi(u, v) = (u, u + v)$, produces a code
+$C = \im(\Phi)$ of dimension $\dim T + \dim V$ containing
+$\iota(T) = \Phi(T \times \{0\})$ with $d(C) \ge d$: when $v = 0$ and
+$u \neq 0$, $\wt(\Phi(u, 0)) = 2\,\wt(u) \ge 2 \lceil d / 2 \rceil \ge d$, and
+when $v \neq 0$, $\wt(u) + \wt(u + v) \ge \wt(v) \ge d$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:noloss}(3)--(5)]
+For~(3), let $m \ge 1$ and $m < d \le 2 m$, and set $K = \kappa_2(2 m, d) \ge 1$
+and $k = \kappa_2(m, \lceil d / 2 \rceil) \ge 1$. Doubling an optimal
+$[m, k, \ge \lceil d / 2 \rceil]_2$ code settles $K = 1$. Assume $K \ge 2$,
+pick an optimal $[2 m, K, \ge d]_2$ code $C_0$, and let $c_0 \in C_0 \setminus \{0\}$
+attain $w_0 = \min\{\wt(c) : c \in C_0 \setminus \{0\}\}$, so $m < d \le w_0 < 2 m$
+(as $w_0 = 2 m$ would force $C_0 = \Ft \mathbf{1}_{2 m}$, contradicting
+$K \ge 2$). By Lemma~\ref{lem:modif}(4), the residual code
+$R \le \Ft^{2 m - w_0}$ of $C_0$ outside $\supp(c_0)$ has $\dim R = K - 1$ and
+$d(R) \ge \lceil w_0 / 2 \rceil \ge \lceil d / 2 \rceil$. Put $s = 2 m - w_0$,
+so $1 \le s \le m - 1$; padding $R$ with $m - s$ trailing zeros yields
+$R' \le \Ft^m$ supported on $\{0, \ldots, s - 1\}$ with $\dim R' = K - 1$ and
+$d(R') \ge \lceil d / 2 \rceil$, proving $K \le k + 1$. If $k = K$, doubling an
+optimal $[m, K, \ge \lceil d / 2 \rceil]_2$ code gives dimension $K$. If
+$k = K - 1$, define $w = (w_{\mathrm{L}}, w_{\mathrm{R}}) \in \Ft^{2 m}$ by
+$(w_{\mathrm{L}})_j = 0$ for $0 \le j < s$, $(w_{\mathrm{L}})_j = 1$ for
+$s \le j < m$, and $(w_{\mathrm{R}})_j = 1$ for all $0 \le j < m$. Since
+$s \ge 1$, $w \notin \Delta_m$, so $C = \iota(R') + \Ft w$ has dimension
+$k + 1 = K$ and contains $\iota(R')$. Every nonzero vector of $\iota(R')$ has
+weight at least $2 \lceil w_0 / 2 \rceil \ge w_0 \ge d$, and for each
+$u \in R'$ the vector $\iota(u) + w$ has entries $(u_j, u_j + 1)$ for
+$0 \le j < s$ and $(1, 1)$ for $s \le j < m$, giving
+\[
+  \wt\bigl(\iota(u) + w\bigr) = s + 2 (m - s) = 2 m - s = w_0 \ge d.
+\]
+Lemma~\ref{lem:diag}(2) shows that $C$ is $d$-diagonal-coherent of dimension
+$K$, proving~(3).
+
+For~(4), assume $m \ge 1$, $1 \le d \le 2 m$, and
+$\kappa_2(2 m, d) \le \kappa_2(m, \lceil d / 2 \rceil) + 1$. If $m < d$,
+apply~(3); if $d \le m$, apply $\Phi$ to an optimal
+$[m, \kappa_2(m, \lceil d / 2 \rceil), \ge \lceil d / 2 \rceil]_2$ code and
+$\Ft \mathbf{1}_m$ to reach dimension $\kappa_2(m, \lceil d / 2 \rceil) + 1$.
+
+For~(5), applying $\Phi$ to optimal $[m, \kappa_2(m, \lceil d / 2 \rceil), \ge \lceil d / 2 \rceil]_2$
+and $[m, \kappa_2(m, d), \ge d]_2$ codes yields the lower bound. Now assume
+$2 \rho < d$ and $\rho(T) \le \rho$ for every optimal
+$[m, \kappa_2(m, \lceil d / 2 \rceil), \ge \lceil d / 2 \rceil]_2$ code $T$.
+Take an extremal $d$-diagonal-coherent code $C \le \Ft^{2 m}$, put
+$T = \iota^{-1}(C)$, and define $\delta : C \to \Ft^m$ by
+$(\delta(c))_j = c_j + c_{m + j}$, so $\ker \delta = C \cap \Delta_m = \iota(T)$
+and $\dim C = \dim T + \dim \delta(C)$. For any nonzero
+$v = \delta(c) \in \delta(C)$ with $c = (c_{\mathrm{L}}, c_{\mathrm{R}})$, pick
+$u \in T$ with $\wt(c_{\mathrm{L}} + u) \le \rho$; then
+$c + \iota(u) \in C \setminus \{0\}$ gives
+$d \le \wt(c_{\mathrm{L}} + u) + \wt(c_{\mathrm{R}} + u)
+\le 2\,\wt(c_{\mathrm{L}} + u) + \wt(v) \le 2 \rho + \wt(v)$, so
+$d(\delta(C)) \ge d - 2 \rho$ and
+$\dim C \le \kappa_2(m, \lceil d / 2 \rceil) + \kappa_2(m, d - 2 \rho)$.
+\end{proof}
+
+\section{Multi-Fold Binary Diagonal-Coherent Codes and Resolution of Problem 6.31}\label{sec:p631}
+
+\subsection{Constructive proof of the zero-sum partition theorem}\label{subsec:tann}
+
+Following Tannenbaum~\cite{Tannenbaum1983}, we construct a partition of
+$\Ft^r \setminus \{0\}$ ($r \ge 2$) into zero-sum subsets of any prescribed
+sizes $n_1, \ldots, n_t \ge 3$ summing to $2^r - 1$. Since every $n \ge 3$
+decomposes into summands in $\{3, 4, 5\}$ ($n = 3 + (n - 3)$ for $n \ge 6$) and
+merging disjoint zero-sum subsets preserves zero sums, it suffices to build,
+for every $r \ge 2$ and every triple of nonnegative integers $(a, b, c)$ with
+$3 a + 4 b + 5 c = 2^r - 1$, a \emph{partition of type $(a, b, c)$} of
+$\Ft^r \setminus \{0\}$ into $a$ zero-sum $3$-sets, $b$ zero-sum $4$-sets, and
+$c$ zero-sum $5$-sets.
+
+\begin{lemma}[Master $\Ft^2$ fiber-lift rule]\label{lem:lift}
+Write $\Ft^2 = \{\mathbf{o}, \mathbf{u}, \mathbf{v}, \mathbf{w}\}$ with
+$\mathbf{o} = (0, 0)$, $\mathbf{u} = (1, 0)$, $\mathbf{v} = (0, 1)$,
+$\mathbf{w} = (1, 1)$, so $\mathbf{u} + \mathbf{v} + \mathbf{w} = \mathbf{o}$.
+If $\Ft^k \setminus \{0\}$ admits a partition of type $(A, B, z_1)$ with
+$A = s_3 + x_1 + x_2 + x_3 + 2 y_1 + 2 y_2$ and $s_3 \in \{0, 1\}$, then
+$\Ft^{k + 2} \setminus \{0\}$ admits a partition of type
+\[
+  \bigl((1 - s_3) + 4 x_1 + x_3 + 3 y_1,\ 3 x_2 + x_3 + y_2 + 4 B,\
+    3 s_3 + x_3 + 3 y_1 + 4 y_2 + 4 z_1\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Identify $\Ft^{k + 2}$ with $\Ft^2 \times \Ft^k$, decomposing
+$\Ft^{k + 2} \setminus \{0\}$ into
+$W_0 = \{(\mathbf{u}, 0), (\mathbf{v}, 0), (\mathbf{w}, 0)\}$ and the fibers
+$F(S) = \Ft^2 \times S$ over the base blocks $S$. Split the $A$ base $3$-sets
+into subfamilies of sizes $s_3, x_1, x_2, x_3, 2 y_1, 2 y_2$, pairing the last
+two into $y_1$ and $y_2$ disjoint pairs $\{P, Q\}$, and apply seven explicit
+zero-sum partitions:
+\begin{enumerate}
+\item \emph{Coset gadget $(0, |S|, 0)$ on $F(S)$} ($x_2$ triples and $B$
+  quadruples): $\{(\mathbf{o}, p), (\mathbf{u}, p), (\mathbf{v}, p), (\mathbf{w}, p)\}$
+  for each $p \in S$.
+\item \emph{Origin gadget:} for $s_3 = 0$, the single triple $W_0$ of type
+  $(1, 0, 0)$; for $s_3 = 1$ and a base triple $P = \{p_0, p_1, p_2\}$
+  ($0 \notin P$, $p_0 + p_1 + p_2 = 0$), the type-$(0, 0, 3)$ partition of
+  $W_0 \cup F(P)$ into the three zero-sum $5$-sets
+  $\{(\mathbf{u}, 0), (\mathbf{v}, 0), (\mathbf{o}, p_0),\allowbreak
+  (\mathbf{w}, p_1), (\mathbf{o}, p_2)\}$,
+  $\{(\mathbf{w}, 0), (\mathbf{u}, p_0),\allowbreak (\mathbf{w}, p_0),
+  (\mathbf{o}, p_1), (\mathbf{u}, p_1)\}$, and
+  $\{(\mathbf{v}, p_0), (\mathbf{v}, p_1),\allowbreak (\mathbf{u}, p_2),
+  (\mathbf{v}, p_2), (\mathbf{w}, p_2)\}$.
+\item \emph{Type $(4, 0, 0)$ on $F(P)$} ($x_1$ times, where
+  $P = \{p_0, p_1, p_2\}$): decompose $F(P)$ into the four zero-sum triples
+  $\{(\mathbf{o}, p_0),\allowbreak (\mathbf{o}, p_1),\allowbreak (\mathbf{o}, p_2)\}$,
+  $\{(\mathbf{u}, p_0),\allowbreak (\mathbf{v}, p_1),\allowbreak (\mathbf{w}, p_2)\}$,
+  $\{(\mathbf{v}, p_0),\allowbreak (\mathbf{w}, p_1),\allowbreak (\mathbf{u}, p_2)\}$, and
+  $\{(\mathbf{w}, p_0),\allowbreak (\mathbf{u}, p_1),\allowbreak (\mathbf{v}, p_2)\}$.
+\item \emph{Type $(1, 1, 1)$ on $F(P)$} ($x_3$ times, where
+  $P = \{p_0, p_1, p_2\}$): decompose $F(P)$ into the three zero-sum subsets
+  $\{(\mathbf{o}, p_0),\allowbreak (\mathbf{u}, p_1),\allowbreak (\mathbf{u}, p_2)\}$,
+  $\{(\mathbf{v}, p_0),\allowbreak (\mathbf{w}, p_0),\allowbreak (\mathbf{v}, p_1),\allowbreak
+  (\mathbf{w}, p_1)\}$, and
+  $\{(\mathbf{u}, p_0),\allowbreak (\mathbf{o}, p_1),\allowbreak (\mathbf{o}, p_2),\allowbreak
+  (\mathbf{v}, p_2),\allowbreak (\mathbf{w}, p_2)\}$.
+\item \emph{Type $(3, 0, 3)$ on $F(P \cup Q)$} ($y_1$ times,
+  $P = \{p_0, p_1, p_2\}$ and $Q = \{q_0, q_1, q_2\}$): the six blocks
+  $\{(\mathbf{o}, p_0),\allowbreak (\mathbf{u}, p_1),\allowbreak (\mathbf{u}, p_2)\}$,
+  $\{(\mathbf{u}, p_0),\allowbreak (\mathbf{v}, p_1),\allowbreak (\mathbf{w}, p_2)\}$,
+  $\{(\mathbf{o}, q_0),\allowbreak (\mathbf{u}, q_1),\allowbreak (\mathbf{u}, q_2)\}$,
+  $\{(\mathbf{v}, p_0),\allowbreak (\mathbf{w}, p_0),\allowbreak (\mathbf{u}, q_0),\allowbreak
+  (\mathbf{o}, q_1),\allowbreak (\mathbf{o}, q_2)\}$,
+  $\{(\mathbf{o}, p_1),\allowbreak (\mathbf{w}, p_1),\allowbreak (\mathbf{v}, q_0),\allowbreak
+  (\mathbf{v}, q_1),\allowbreak (\mathbf{w}, q_2)\}$, and
+  $\{(\mathbf{o}, p_2),\allowbreak (\mathbf{v}, p_2),\allowbreak (\mathbf{w}, q_0),\allowbreak
+  (\mathbf{w}, q_1),\allowbreak (\mathbf{v}, q_2)\}$.
+\item \emph{Type $(0, 1, 4)$ on $F(P \cup Q)$} ($y_2$ times, where
+  $P = \{p_0, p_1, p_2\}$ and $Q = \{q_0, q_1, q_2\}$): partition the fiber into
+  the single zero-sum $4$-set
+  $\{(\mathbf{o}, p_0),\allowbreak (\mathbf{u}, p_0),\allowbreak (\mathbf{v}, p_0),\allowbreak
+  (\mathbf{w}, p_0)\}$ and the four zero-sum $5$-sets
+  $\{(\mathbf{o}, p_1),\allowbreak (\mathbf{u}, p_1),\allowbreak (\mathbf{o}, q_0),\allowbreak
+  (\mathbf{v}, q_1),\allowbreak (\mathbf{w}, q_2)\}$,
+  $\{(\mathbf{v}, p_1),\allowbreak (\mathbf{w}, p_1),\allowbreak (\mathbf{u}, q_0),\allowbreak
+  (\mathbf{o}, q_1),\allowbreak (\mathbf{o}, q_2)\}$,
+  $\{(\mathbf{o}, p_2),\allowbreak (\mathbf{v}, p_2),\allowbreak (\mathbf{v}, q_0),\allowbreak
+  (\mathbf{u}, q_1),\allowbreak (\mathbf{u}, q_2)\}$, and
+  $\{(\mathbf{u}, p_2),\allowbreak (\mathbf{w}, p_2),\allowbreak (\mathbf{w}, q_0),\allowbreak
+  (\mathbf{w}, q_1),\allowbreak (\mathbf{v}, q_2)\}$.
+\item \emph{Type $(0, 0, 4)$ on $F(R)$} ($z_1$ times, for a base $5$-set
+  $R = \{r_0, r_1, r_2, r_3, r_4\}$): the four zero-sum $5$-sets
+  $\{(\mathbf{o}, r_0),\allowbreak (\mathbf{o}, r_1),\allowbreak (\mathbf{o}, r_2),\allowbreak
+  (\mathbf{o}, r_3),\allowbreak (\mathbf{o}, r_4)\}$,
+  $\{(\mathbf{u}, r_0),\allowbreak (\mathbf{v}, r_1),\allowbreak (\mathbf{w}, r_2),\allowbreak
+  (\mathbf{u}, r_3),\allowbreak (\mathbf{u}, r_4)\}$,
+  $\{(\mathbf{v}, r_0),\allowbreak (\mathbf{w}, r_1),\allowbreak (\mathbf{u}, r_2),\allowbreak
+  (\mathbf{v}, r_3),\allowbreak (\mathbf{v}, r_4)\}$, and
+  $\{(\mathbf{w}, r_0),\allowbreak (\mathbf{u}, r_1),\allowbreak (\mathbf{v}, r_2),\allowbreak
+  (\mathbf{w}, r_3),\allowbreak (\mathbf{w}, r_4)\}$.
+\end{enumerate}
+Every element of each domain appears in a unique block, every block sums to
+$(\mathbf{o}, 0)$, and summing block counts gives the claimed type.
+\end{proof}
+
+\begin{lemma}[Hyperplane and Galois-field peeling rules]\label{lem:peel}
+The following lifting rules hold:
+\begin{enumerate}
+\item For every $k \ge 3$, a type-$(a, b, c)$ partition of
+  $\Ft^k \setminus \{0\}$ lifts to a type-$(a, b + 2^{k - 2}, c)$ partition of
+  $\Ft^{k + 1} \setminus \{0\}$.
+\item For every $k \ge 3$ and nonnegative integers $k_1, k_2, k_3$ with
+  $k_1 + k_2 + k_3 = 2^{k - 2}$, a type-$(a, b, c)$ partition of
+  $\Ft^k \setminus \{0\}$ lifts to a partition of type
+  $(a + 4 k_1 + k_3, b + 3 k_2 + k_3, c + k_3)$ of
+  $\Ft^{k + 2} \setminus \{0\}$.
+\item For every $k \ge 2$, a type-$(0, 0, 3)$ partition of
+  $\Ft^4 \setminus \{0\}$ and a type-$(a, b, c)$ partition of
+  $\Ft^k \setminus \{0\}$ combine into a type-$(a, b, c + 3 \cdot 2^k)$
+  partition of $\Ft^{k + 4} \setminus \{0\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In~(1), place $(a, b, c)$ on $(\Ft^k \setminus \{0\}) \times \{0\}$ and split
+$\Ft^k \times \{1\}$ into the $2^{k - 2}$ zero-sum $4$-sets
+$\{(u, b_1, b_2, 1) : b_1, b_2 \in \Ft\}$ ($u \in \Ft^{k - 2}$).
+
+In~(2), identify $\Ft^{k + 2}$ with $L \times \Ft^2$ where
+$L = \mathbb{F}_{2^k}$ ($|L| \ge 8$), choose $\alpha \in L \setminus \{0, 1\}$,
+set $\beta = 1 + \alpha \neq 0$, and let
+$W = \{w_0, w_1, w_2, w_3\} = \{0, \alpha, \alpha^2, \alpha + \alpha^2\} \le L$
+($|W| = 4$, $|L / W| = 2^{k - 2}$). Place $(a, b, c)$ on
+$(L \setminus \{0\}) \times \{\mathbf{o}\}$, and partition
+$L \times (\Ft^2 \setminus \{\mathbf{o}\})$ into the $2^{k - 2}$ disjoint
+$12$-sets $S(z + W) = \{p_i, q_i, s_i : 0 \le i \le 3\}$ over coset
+representatives $z$ of $L / W$, where $p_i = (z + w_i, \mathbf{v})$,
+$q_i = (\alpha (z + w_i), \mathbf{w})$, and
+$s_i = (\beta (z + w_i), \mathbf{u})$. Each $S(z + W)$ admits type $(4, 0, 0)$
+via $\{p_i, q_i, s_i\}$ ($0 \le i \le 3$), type $(0, 3, 0)$ via
+$\{p_0, p_1, p_2, p_3\}$, $\{q_0, q_1, q_2, q_3\}$, $\{s_0, s_1, s_2, s_3\}$,
+and type $(1, 1, 1)$ via $\{p_2, q_1, s_0\}$, $\{p_1, p_3, q_2, q_3\}$,
+$\{p_0, q_0, s_1, s_2, s_3\}$ (each vanishing in both coordinates). Assigning
+these three types to $k_1, k_2, k_3$ cosets yields~(2).
+
+In~(3), identify $\Ft^{k + 4}$ with $L \times \Ft^4$ ($L = \mathbb{F}_{2^k}$,
+$|L| \ge 4$), choose $\alpha \in L \setminus \{0, 1\}$, place $(a, b, c)$ on
+$(L \setminus \{0\}) \times \{0\}$, and for each of the three zero-sum $5$-sets
+$T = \{t_0, t_1, t_2, t_3, t_4\}$ partitioning $\Ft^4 \setminus \{0\}$, split
+$L \times T$ into the $2^k$ disjoint zero-sum $5$-sets
+$\{(x, t_0), (x, t_1), (x, t_2), (\alpha x, t_3), ((1 + \alpha) x, t_4)\}$
+($x \in L$).
+\end{proof}
+
+\begin{lemma}[Arithmetic feasibility of the $\Ft^2$ lift]\label{lem:arith}
+Let $M = 4$ or $M \ge 6$, and let nonnegative integers $a, b, c$ satisfy
+$3 a + 4 b + 5 c = 16 M - 1$, $a < 4 M$, $b < 2 M$, $c < 3 M$, and
+$k_3 + \lfloor (a - k_3) / 4 \rfloor + \lfloor (b - k_3) / 3 \rfloor < M$,
+where $k_3 = \min(a, b, c, M)$. Then there exist nonnegative integers
+$s_3 \le 1$, $x_1, x_2, x_3, y_1, y_2, B, z_1$ with
+$3 (s_3 + x_1 + x_2 + x_3 + 2 y_1 + 2 y_2) + 4 B + 5 z_1 = 4 M - 1$ realizing
+the output triple $(a, b, c)$ of Lemma~\ref{lem:lift}.
+\end{lemma}
+
+\begin{proof}
+Whenever $a = (1 - s_3) + 4 x_1 + x_3 + 3 y_1$ and
+$b = 3 x_2 + x_3 + y_2 + 4 B$, putting $c_0 = 3 s_3 + x_3 + 3 y_1 + 4 y_2$
+gives $3 a + 4 b + 5 c_0 \equiv 3 \equiv 16 M - 1 = 3 a + 4 b + 5 c \pmod 4$,
+so $4 \mid (c - c_0)$, and $c \ge c_0$ suffices via $z_1 = (c - c_0) / 4$.
+From $3 (a - k_3) + 4 (b - k_3) \le 12 (M - 1 - k_3) + 17$ we get
+$5 (c - k_3) \ge 4 M - 6 \ge 10$, so $c \ge k_3 + 2$ (hence $c \ge 3$ and
+$k_3 = \min(a, b, M)$); likewise $a \le 4 M - 1 - 3 k_3$ and
+$5 c \ge 4 M + 2 + 9 k_3 - 4 b$.
+
+If $a = 0$, take $s_3 = 1$, $x_1 = x_3 = y_1 = B = 0$,
+$x_2 = \lfloor b / 3 \rfloor$, and $y_2 = b \bmod 3$, so
+$c_0 = 3 + 4 y_2 \le 11$. For $M \ge 7$, $5 c \ge 8 M + 3 \ge 59$ gives
+$c \ge 12 > c_0$; for $M = 6$, $(b, c) \in \{(0, 19), (5, 15), (10, 11)\}$ has
+$c_0 \in \{3, 11, 7\}$; for $M = 4$, $(b, c) \in \{(2, 11), (7, 7)\}$ has
+$c_0 \in \{11, 7\}$.
+
+If $a \ge 1$ and $b \ge 3$, set $s_3 = y_1 = 0$, $x_3 = (a - 1) \bmod 4$,
+$x_1 = \lfloor (a - 1) / 4 \rfloor$, and $B_0 = (b - x_3) \bmod 3$. When
+$x_3 + 4 B_0 \le b$, put $B = B_0$, $y_2 = 0$,
+$x_2 = (b - x_3 - 4 B_0) / 3$, giving $c_0 = x_3 \le 3 \le c$. When
+$3 \le b < x_3 + 4 B_0$, set $B = 0$, $y_2 = B_0$,
+$x_2 = (b - x_3 - B_0) / 3 \ge 0$, and $c_0 = x_3 + 4 B_0$; only nine
+quadruples $(x_3, B_0, b, c_0)$ arise: $(2, 1, 3, 6)$, $(3, 1, 4, 7)$,
+$(0, 2, 5, 8)$, $(1, 2, 3, 9)$, $(1, 2, 6, 9)$, $(2, 2, 4, 10)$,
+$(2, 2, 7, 10)$, $(3, 2, 5, 11)$, $(3, 2, 8, 11)$. For $M \ge 6$ and
+$a \ge \min(b, M)$, the lower bound $5 c \ge 4 M + 2 + 9 \min(b, M) - 4 b$ is
+nondecreasing in $M$, equals $41, 46, 51, 41, 56, 46, 52, 51$ at $M = 6$ on the
+first eight cases (giving $c \ge c_0$), and on $(3, 2, 8, 11)$ gives
+$5 c \ge 61$ for $M \ge 7$ while $M = 6$ violates $a \le 5$. For $M \ge 6$ and
+$1 \le a < \min(b, M)$, one has $a = x_3 + 1 \le 4$, $3 a + 4 b \le 44$, and
+$5 c \ge 51$ ($c \ge 11 \ge c_0$). For $M = 4$, only $(a, b, c) = (1, 5, 8)$
+and $(2, 3, 9)$ occur, both with $c = c_0$.
+
+If $a \ge 1$ and $b \in \{0, 1, 2\}$, set $x_2 = B = 0$. Given $s_3 \in \{0, 1\}$
+and $x_3 + y_2 = b$ such that $r_a = a - (1 - s_3) - x_3 \ge 0$ avoids
+$\{1, 2, 5\}$, put $y_1 = (3 r_a) \bmod 4$ and $x_1 = (r_a - 3 y_1) / 4 \ge 0$.
+When $a - b \ge 1$ and $a - b \notin \{2, 3, 6\}$, take
+$(s_3, x_3, y_2) = (0, b, 0)$ and write $a - b = 4 t + u$ ($0 \le u \le 3$);
+from $b + t \le M - 1$ we obtain
+$5 c - 5 (c_0 - 4) \ge 4 M + 31 - (3 u + 15 y_1)$ with
+$3 u + 15 y_1 \in \{15, 3, 51, 39\}$ for $u = 0, 1, 2, 3$, giving $c \ge c_0$
+for all $M \ge 6$ and for $M = 4$ with $u \neq 2$, while at $M = 4$ and $u = 2$
+the remaining pairs $(t, b) \in \{(2, 0), (2, 1), (3, 0)\}$ give
+$5 c = 57 - 12 t - 7 b \in \{33, 26, 21\}$, none divisible by $5$. When
+$a - b \in \{-1, 0, 2, 3, 6\}$, the bound $c \le 3 M - 1$ implies
+$3 a + 4 b \ge M + 4 \ge 8$, leaving ten pairs $(a, b)$: take $(1, b, 0)$ for
+$a - b \in \{0, 3, 6\}$ (seven pairs, $c_0 \le 11$), $(0, 0, 2)$ for $(1, 2)$
+and $(4, 2)$ ($c_0 = 8, 11$), and $(1, 0, 1)$ for $(3, 1)$ ($c_0 = 10$). All
+ten satisfy $3 a + 4 b \le 32$, so $5 c \ge 63$ ($c \ge 13 > c_0$) for
+$M \ge 6$, while for $M = 4$ only $(6, 0, 9)$, $(5, 2, 8)$, and $(3, 1, 10)$
+occur, each with $c = c_0$.
+\end{proof}
+
+\begin{theorem}[Zero-sum partitions of $\Ft^r \setminus \{0\}$ into parts in $\{3, 4, 5\}$~\cite{Tannenbaum1983}]\label{thm:tann}
+For every $r \ge 2$ and all nonnegative integers $a, b, c$ with
+$3 a + 4 b + 5 c = 2^r - 1$, the set $\Ft^r \setminus \{0\}$ admits a partition
+of type $(a, b, c)$.
+\end{theorem}
+
+\begin{proof}
+Induct strongly on $r \ge 2$. At $r = 2$, $(1, 0, 0)$ is $\Ft^2 \setminus \{0\}$;
+at $r = 3$, $(1, 1, 0)$ splits into $\{(0, 0, 1), (0, 1, 0), (0, 1, 1)\}$ and
+$\{(1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1)\}$; at $r = 4$, Lemma~\ref{lem:lift}
+lifts $(1, 0, 0)$ to $(0, 0, 3)$, $(2, 1, 1)$, and $(5, 0, 0)$, and
+Lemma~\ref{lem:peel}(1) lifts $(1, 1, 0)$ to $(1, 3, 0)$. For $r \ge 5$, put
+$M = 2^{r - 4} \ge 2$. If $b \ge 2 M$, apply Lemma~\ref{lem:peel}(1) at
+$r - 1$; else set $k_3 = \min(a, b, c, M)$, and if
+$k_3 + \lfloor (a - k_3) / 4 \rfloor + \lfloor (b - k_3) / 3 \rfloor \ge M$,
+apply Lemma~\ref{lem:peel}(2) at $r - 2$ with
+$k_1 = \min(\lfloor (a - k_3) / 4 \rfloor, M - k_3)$ and $k_2 = M - k_3 - k_1$.
+Otherwise $a < 4 M$, $b < 2 M$, and
+$k_3 + \lfloor (a - k_3) / 4 \rfloor + \lfloor (b - k_3) / 3 \rfloor < M$. At
+$r = 5$ ($M = 2$), encoding $(v_0, \ldots, v_4) \in \Ft^5 \setminus \{0\}$ as
+$\sum_{i = 0}^4 v_i 2^i \in \{1, \ldots, 31\}$, only four triples remain, each
+with blockwise bitwise exclusive-or $0$:
+\begin{itemize}
+\item $(1, 2, 4)$: $\{5,\allowbreak 19,\allowbreak 22\}$,
+  $\{2,\allowbreak 15,\allowbreak 16,\allowbreak 29\}$,
+  $\{10,\allowbreak 13,\allowbreak 18,\allowbreak 21\}$,
+  $\{3,\allowbreak 8,\allowbreak 12,\allowbreak 27,\allowbreak 28\}$,
+  $\{11,\allowbreak 23,\allowbreak 24,\allowbreak 26,\allowbreak 30\}$,
+  $\{1,\allowbreak 9,\allowbreak 14,\allowbreak 25,\allowbreak 31\}$, and
+  $\{4,\allowbreak 6,\allowbreak 7,\allowbreak 17,\allowbreak 20\}$;
+\item $(2, 0, 5)$: blocks $\{1, 10, 11\}$, $\{7, 16, 23\}$,
+  $\{5, 14, 15,\allowbreak 24, 28\}$, $\{8, 22, 26,\allowbreak 27, 31\}$,
+  $\{9, 17, 19,\allowbreak 21, 30\}$, $\{2, 4, 13,\allowbreak 18, 25\}$, and
+  $\{3, 6, 12, 20, 29\}$;
+\item $(4, 1, 3)$: $\{2, 17, 19\}$, $\{9, 20, 29\}$, $\{14, 22, 24\}$,
+  $\{7, 27, 28\}$, $\{4, 10, 16, 30\}$, $\{6, 12, 15, 26, 31\}$,
+  $\{3, 11, 13, 18, 23\}$, $\{1, 5, 8, 21, 25\}$;
+\item $(7, 0, 2)$: $\{3, 28, 31\}$, $\{8, 19, 27\}$, $\{4, 10, 14\}$,
+  $\{12, 21, 25\}$, $\{2, 13, 15\}$, $\{6, 16, 22\}$, $\{5, 18, 23\}$,
+  $\{7, 17, 20, 24, 26\}$, $\{1, 9, 11, 29, 30\}$.
+\end{itemize}
+For $r \ge 6$, if $c \ge 3 M$ apply Lemma~\ref{lem:peel}(3) from $r - 4 \ge 2$
+using $(0, 0, 3)$ at $r = 4$; if $c < 3 M$, then $M = 4$ or $M \ge 8$, so
+Lemmas~\ref{lem:arith} and~\ref{lem:lift} lift from $r - 2 \ge 4$.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:p631} and small-parameter enumeration}{Proof of Theorem 1.3 and small-parameter enumeration}}\label{subsec:p631-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:p631}]
+Part~(1) follows from Lemma~\ref{lem:diag}, as $\lceil 3 / s \rceil = 1$ and
+$\kappa_2(m, 1) = m = \dim \Delta_m^{(s)}$ for $s \ge 3$.
+
+For part~(2), decomposing each $n_i \ge 3$ into $\{3, 4, 5\}$, applying
+Theorem~\ref{thm:tann}, and merging blocks yields a zero-sum partition of sizes
+$n_1, \ldots, n_t$. For pairwise disjoint zero-sum $s$-sets
+$B_0, \ldots, B_{m - 1} \subseteq \Ft^r \setminus \{0\}$ ($r \ge 2$, $s \ge 3$,
+$m \ge 1$), $\sum_{x \in \Ft^r \setminus \{0\}} x = 0$ forces the complement
+$R$ to satisfy $\sum_{x \in R} x = 0$, excluding $|R| \in \{1, 2\}$;
+conversely, if $\ell = 2^r - 1 - s m \ge 0$ avoids $\{1, 2\}$, apply the
+partition result to $(s, \ldots, s)$ when $\ell = 0$ or $(s, \ldots, s, \ell)$
+when $\ell \ge 3$.
+
+For part~(3), let $s \ge 3$ and $m \ge 2$, so $s m \ge 6$,
+$r_0 = r_0(2, s m) \ge 3$, and $\kappa_2(s m, 3) = s m - r_0$. By
+Lemma~\ref{lem:pc}(2) and part~(1), $\PC(h)$ has $d(\PC(h)) \ge 3$ and
+$\Delta_m^{(s)} \le \PC(h)$ if and only if $h$ belongs to
+\[
+  \mathcal{F}(r, s, m) = \biggl\{h \in (\Ft^r)^{s m} :
+    h_i \neq 0,\ h_i \neq h_{i'}\ (i \neq i'),\
+    \sum_{a = 0}^{s - 1} h_{a m + j} = 0\ (0 \le j < m)\biggr\},
+\]
+which for $r \ge 2$ is nonempty if and only if $s m \le 2^r - 1$ and
+$2^r - 1 - s m \notin \{1, 2\}$. This holds at $r_* = r_*(s, m)$ (since
+$2^{r_0} - 1 - s m \in \{1, 2\}$ implies
+$2^{r_0 + 1} - 1 - s m \ge 2^{r_0} + 1 \ge 9$) and fails at $r_* - 1 \ge 2$, so
+$\mathcal{F}(r_*, s, m)$ is nonempty and consists of spanning tuples, while
+$\mathcal{F}(r_0, s, m) = \emptyset$ when $r_* = r_0 + 1$; hence
+$\kappa_2^{(s,\mathrm{diag})}(m, 3) = s m - r_*$.
+
+For part~(4), $2^r \equiv (-1)^r \pmod 3$ excludes $2^{r_0} - 1 - 3 m = 2$ and
+makes $2^{r_0} - 1 - 3 m = 1$ equivalent to $3 m + 2 = 2^{2 t + 1}$ ($t \ge 1$),
+whereas for $s = 4$ and $r_0 = r_0(2, 4 m) \ge 3$ one has
+$2^{r_0} - 1 - 4 m \equiv 3 \pmod 4$.
+
+For part~(5), Lemma~\ref{lem:pc}(3) yields
+$N^{(s)}(m) |\GL_{r_*}(\Ft)| = |\mathcal{F}(r_*, s, m)| = (s!)^m P(r_*, s, m)$,
+since forgetting the within-block orderings has uniform fiber size $(s!)^m$.
+Table~\ref{tab:sfold} lists small cases, all with $r_* = 4$ and
+$|\GL_4(\Ft)| = 20160$; at $(3, 2)$, $N^{(3)}(2) = 1$ is $\Delta_2^{(3)}$
+itself.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact parameters and counts $N^{(s)}(m)$ for small $(s, m)$ (all with $r_* = 4$ and $|\GL_4(\Ft)| = 20160$).}\label{tab:sfold}
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+$(s, m)$ & $s m$ & $r_0,\ r_*$ & $\kappa_2(s m, 3),\ \kappa_2^{(s,\mathrm{diag})}(m, 3)$ & $P(r_*, s, m)$ & $N^{(s)}(m)$ \\
+\midrule
+$(3, 2)$ & $6$ & $3,\ 4$ (loss) & $3,\ 2$ & $560$ & $1$ \\
+$(3, 3)$ & $9$ & $4,\ 4$ & $5,\ 5$ & $3360$ & $36$ \\
+$(3, 4)$ & $12$ & $4,\ 4$ & $8,\ 8$ & $6720$ & $432$ \\
+$(4, 2)$ & $8$ & $4,\ 4$ & $4,\ 4$ & $2730$ & $78$ \\
+$(4, 3)$ & $12$ & $4,\ 4$ & $8,\ 8$ & $9030$ & $6192$ \\
+$(5, 2)$ & $10$ & $4,\ 4$ & $6,\ 6$ & $2016$ & $1440$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Diagonal-Coherent Codes over Finite Fields and Resolution of Problem 6.32}\label{sec:p632}
+
+\subsection{Diagonal cores and monomial core-independence}\label{subsec:cores}
+
+\begin{proof}[Proof of Theorem~\ref{thm:p632}(1)]
+Let $\Fq$ have order $q \ge 2$ and let $m \ge 2$, so $\kappa_q(m, 2) = m - 1$
+by Lemma~\ref{lem:modif}(1). An $(m - 1)$-dimensional subspace $T \le \Fq^m$ is
+the kernel of a nonzero linear form $u \mapsto \sum_{j = 0}^{m - 1} a_j u_j$
+unique up to $\Fq^\times$-scaling, with $d(T) \ge 2$ if and only if
+$a_j \neq 0$ for all $j$. Normalizing $a_0 = 1$ gives a bijection $a \mapsto T_a$
+from $\{a \in (\Fq^\times)^m : a_0 = 1\}$ onto the $[m, m - 1, \ge 2]_q$ cores,
+of size $(q - 1)^{m - 1}$. By Lemma~\ref{lem:diag}, every $3$-diagonal-coherent
+code $C \le \Fq^{2 m}$ has unique core $T = \iota^{-1}(C)$ with
+$C \cap \Delta_m = \iota(T)$. For $T = T_a$, the diagonal monomial automorphism
+$\mu_a : \Fq^{2 m} \to \Fq^{2 m}$ given by $(\mu_a(c))_j = a_j^{-1} c_j$ and
+$(\mu_a(c))_{m + j} = a_j^{-1} c_{m + j}$ preserves dimension, Hamming weight,
+and $\Delta_m$, and sends $\iota(E_m)$ onto $\iota(T_a)$, inducing a bijection
+between $3$-diagonal-coherent $[2 m, k, \ge d]_q$ codes with core $E_m$ and
+those with core $T_a$.
+\end{proof}
+
+\subsection{Quotient-line complete-graph matchings, parity dichotomy, and enumeration}\label{subsec:match}
+
+Because $E_m = \spn_{\Fq}\{e_j - e_0 : 1 \le j < m\}$, Lemma~\ref{lem:pc}(2)
+shows that $\PC(h)$ ($h \in (\Fq^r)^{2 m}$) satisfies $d(\PC(h)) \ge 3$ and
+$\iota(E_m) \le \PC(h)$ if and only if $h$ lies in
+\[
+  \mathcal{D}_q(r, m) = \bigl\{h \in (\Fq^r)^{2 m} :
+    h_i \neq 0,\ h_i \notin \Fq h_{i'}\ (i \neq i'),\
+    h_j + h_{m + j} = h_0 + h_m\ (0 \le j < m)\bigr\}.
+\]
+
+\begin{proposition}[Cardinality and nonemptiness of $\mathcal{D}_q(r, m)$]\label{prop:Dq}
+For every finite field $\Fq$ of order $q \ge 2$ and integers $r \ge 2$,
+$m \ge 2$, setting $L = (q^{r - 1} - 1) / (q - 1)$, one has
+\[
+  |\mathcal{D}_q(r, m)| = (q^r - 1)\, 2^m\, m!\, M_q(L, m).
+\]
+Moreover, $\mathcal{D}_q(r, m)$ is nonempty if and only if
+$m \le L \lfloor q / 2 \rfloor$, equivalently $2 m (q - 1) \le q^r - 1$ for
+even $q$ and $2 m \le q^{r - 1} - 1$ for odd $q$.
+\end{proposition}
+
+\begin{proof}
+Each $h \in \mathcal{D}_q(r, m)$ has nonzero pair sum
+$e = h_0 + h_m \in \Fq^r \setminus \{0\}$ ($q^r - 1$ choices). Fix $e$, set
+$E = \Fq e$, enumerate $\PG(\Fq^r / E) = \{\ell_0, \ldots, \ell_{L - 1}\}$, and
+pick a lift $v_\ell \in \Fq^r \setminus E$ of each $\ell$. For distinct
+$t_1, t_2 \in \Fq$, set
+\[
+  w(\ell, t_1, t_2) = (t_1 - t_2)^{-1} (v_\ell + t_1 e),
+  \qquad
+  e - w(\ell, t_1, t_2) = (t_2 - t_1)^{-1} (v_\ell + t_2 e).
+\]
+Nonzero multiples of $v_{\ell_1} + t_1 e$ and $v_{\ell_2} + t_2 e$ are
+$\Fq$-proportional if and only if $(\ell_1, t_1) = (\ell_2, t_2)$, and every
+$v \in \Fq^r \setminus E$ with $v \notin \Fq (e - v)$ equals
+$w(\ell, t_1, t_1 - \alpha^{-1})$ for its unique representation
+$v = \alpha (v_\ell + t_1 e)$ ($\alpha \in \Fq^\times$, $t_1 \in \Fq$). As no
+column in the $e$-fiber lies in $E$, putting $h_j = w(\ell_j, t_{1, j}, t_{2, j})$
+and $h_{m + j} = e - h_j$ identifies the $e$-fiber with the set
+$\mathcal{O}_q(L, m)$ of tuples $((\ell_j, t_{1, j}, t_{2, j}))_{j = 0}^{m - 1}$
+having $t_{1, j} \neq t_{2, j}$ and pairwise disjoint sets
+$\{t_{1, j}, t_{2, j}\}$ within each fiber $\ell_j = \ell$. For $L = 1$,
+$s_k = |\mathcal{O}_q(1, k)|$ vanishes for $k > \lfloor q / 2 \rfloor$ and
+satisfies $s_k = q! / (q - 2 k)! = 2^k k! \cdot q! / ((q - 2 k)! 2^k k!)$ for
+$k \le \lfloor q / 2 \rfloor$. Grouping $\mathcal{O}_q(L + 1, m)$ by
+$k = |\{j : \ell_j = L\}|$ yields
+\[
+  |\mathcal{O}_q(L + 1, m)|
+  = \sum_{k = 0}^{\min(\lfloor q / 2 \rfloor, m)}
+    \binom{m}{k}\, s_k\, 2^{m - k} (m - k)!\, M_q(L, m - k)
+  = 2^m\, m!\, M_q(L + 1, m)
+\]
+by induction on $L$, proving the cardinality formula. Induction on $L$ also
+gives $M_q(L, m) > 0$ if and only if $m \le L \lfloor q / 2 \rfloor$. When $q$
+is even, $2 L (q / 2) = (q^r - 1) / (q - 1) - 1$ and
+$(q^r - 1) / (q - 1) = \sum_{i = 0}^{r - 1} q^i$ is odd, so $2 m \le q L$ is
+equivalent to $2 m (q - 1) \le q^r - 1$; when $q$ is odd,
+$2 L ((q - 1) / 2) = q^{r - 1} - 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:p632}(2)--(3)]
+Set $r_0 = r_0(q, 2 m) \ge 2$ and $r_* = r_*(q, m)$, so
+$\kappa_q(2 m, 3) = 2 m - r_0$ and $r_* \le r_0 + 1 \le 2 m$. By
+Proposition~\ref{prop:Dq}, $\mathcal{D}_q(r_*, m)$ is nonempty (when $q$ is odd
+and $r_* = r_0 + 1$, $2 m \le (q^{r_0} - 1) / (q - 1) < q^{r_0} - 1$) while
+$\mathcal{D}_q(r_* - 1, m)$ is empty, so every $h \in \mathcal{D}_q(r_*, m)$
+spans $\Fq^{r_*}$ and defines a $3$-diagonal-coherent code $\PC(h)$ of
+dimension $2 m - r_*$. Conversely, when $q$ is odd and $2 m \ge q^{r_0 - 1}$,
+no $3$-diagonal-coherent code has dimension $2 m - r_0$, since
+Theorem~\ref{thm:p632}(1) and Lemma~\ref{lem:pc}(2) would produce an element of
+$\mathcal{D}_q(r_0, m) = \emptyset$. This proves~(2).
+
+For~(3), Lemma~\ref{lem:pc}(3) and Proposition~\ref{prop:Dq} give
+$N_q(m; E_m) |\GL_{r_*}(\Fq)| = (q^{r_*} - 1) 2^m m! M_q(L, m)$, and
+Theorem~\ref{thm:p632}(1) gives $N_q(m; T) = N_q(m; E_m)$ and
+$N_q^{\mathrm{tot}}(m) = (q - 1)^{m - 1} N_q(m; E_m)$. The recurrences
+$M_2(L + 1, m) = M_2(L, m) + M_2(L, m - 1)$ and
+$M_3(L + 1, m) = M_3(L, m) + 3 M_3(L, m - 1)$ give $M_2(L, m) = \binom{L}{m}$
+and $M_3(L, m) = 3^m \binom{L}{m}$.
+\end{proof}
+
+\subsection{Projective caps, ovals, hyperovals, and the maximum-distance trichotomy}\label{subsec:caps}
+
+Call a tuple $v = (v_0, \ldots, v_{n - 1})$ of nonzero vectors in an
+$\Fq$-vector space $V$ a \emph{projective $n$-cap} if no three columns with
+distinct indices are $\Fq$-linearly dependent. For a subspace $U \le V$ with
+quotient map $\pi_U : V \to V / U$ and any $S \subseteq \{0, \ldots, n - 1\}$
+with $v_i \notin U$ for all $i \in S$, one has
+$|S| = \sum_{\ell \in \PG(V / U)} |\{i \in S : v_i \in \pi_U^{-1}(\ell)\}|$,
+where $\dim \pi_U^{-1}(\ell) = \dim U + 1$ (see Segre~\cite{Segre1955} and
+Hirschfeld~\cite{Hirschfeld1998}).
+
+\begin{lemma}[Planar arc bound and secant plane-pencil bound]\label{lem:cap}
+Let $\Fq$ have order $q \ge 2$.
+\begin{enumerate}
+\item Every projective $k$-cap $v$ in a $3$-dimensional space $P$ over $\Fq$
+  satisfies $k \le q + 2$, and $k \le q + 1$ when $q$ is odd.
+\item For every projective $n$-cap $v$ ($n \ge 3$) in an $r$-dimensional space
+  $V$ ($r \ge 3$) and any $i_0 \neq i_1$, putting $s_q = q$ for even $q$ and
+  $s_q = q - 1$ for odd $q$, one has
+  $n \le 2 + ((q^{r - 2} - 1) / (q - 1)) s_q$, with equality forcing
+  $|\{i : v_i \in P\}| = 2 + s_q$ for every $3$-dimensional subspace $P \le V$
+  containing $v_{i_0}$ and $v_{i_1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In~(1), assume $k \ge 3$. For each $i$, putting $E_i = \Fq v_i$, the secant map
+$j \mapsto \Fq \pi_{E_i}(v_j)$ injects $\{j \neq i\}$ into $\PG(P / E_i)$ of
+size $q + 1$, so $k \le q + 2$. If $q$ is odd and $k = q + 2$, choose
+$L_0 \in \PG(P)$ missing all $\Fq v_i$ (as $q^2 + q + 1 > q + 2$) and partition
+along $\PG(P / L_0)$: each preimage $M = \pi_{L_0}^{-1}(\ell)$ is
+$2$-dimensional (size at most $2$), and when $v_i \in M$ surjectivity of the
+secant map at $i$ supplies a second $v_j \in M$ ($j \neq i$), giving
+$2 \mid k = q + 2$, impossible. In~(2), put $U = \spn\{v_{i_0}, v_{i_1}\}$
+($\dim U = 2$) and apply~(1) to each $3$-dimensional preimage $\pi_U^{-1}(\ell)$
+across $|\PG(V / U)| = (q^{r - 2} - 1) / (q - 1)$ lines.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:p632}(4)]
+For any $3$-diagonal-coherent code $C \le \Fq^{2 m}$ ($m \ge 2$) with core
+$T_a$ ($a_0 = 1$, $a_j \in \Fq^\times$), the vector $u = e_1 - a_1 e_0 \in T_a$
+gives $\wt(\iota(u)) = 4$, excluding $d(C) \ge 5$. Put $r_0 = r_0(q, 2 m)$ and
+$r_* = r_*(q, m)$. By Theorem~\ref{thm:p632}(1)--(2) and Lemma~\ref{lem:pc}(2),
+an extremal code attains $d(C) \ge 4$ if and only if $\mathcal{D}_q(r_*, m)$
+contains a projective $(2 m)$-cap.
+
+For necessity, let $h \in \mathcal{D}_q(r_*, m)$ be a projective $(2 m)$-cap,
+so $r_* \ge 3$ (as $2 m \ge 4$). If $q = 2$, Lemma~\ref{lem:cap}(2) and
+minimality of $r_0 = r_*$ give $2^{r_* - 1} \le 2 m \le 2^{r_* - 1}$, so
+$m = 2^{r_* - 2}$ ($r_* - 2 \ge 1$). If $q \ge 4$ is even, put
+$L_2 = (q^{r_* - 2} - 1) / (q - 1)$; Lemma~\ref{lem:cap}(2) and
+$2 m (q - 1) > q^{r_* - 1} - 1 = (q L_2 + 1)(q - 1)$ force $2 m = 2 + q L_2$,
+giving $m = q / 2 + 1$ for $r_* = 3$. If $r_* \ge 4$, every $3$-dimensional
+plane containing two columns meets $h$ in $q + 2$ columns; in a $4$-dimensional
+$H \le \Fq^{r_*}$ containing $\spn\{h_0, h_1\}$, the slice
+$S_H = \{i : h_i \in H\}$ has size $2 + (q + 1) q = q^2 + q + 2$, so every
+secant map on $S_H$ surjects onto $\PG(H / \Fq h_a)$ and every $2$-dimensional
+$M \le H$ meeting $S_H$ meets it twice. Choosing $L_0 \in \PG(H)$ missing $S_H$
+and then $M_0 = \pi_{L_0}^{-1}(\ell_0) \le H$ missing $S_H$ (since
+$2 (q^2 + q + 1) > |S_H|$), each nonempty fiber of $\PG(H / M_0)$ contains
+$L_0 + \Fq h_a$, hence two columns, hence size $q + 2$; thus
+$(q + 2) \mid (q^2 + q + 2) = (q + 2)(q - 1) + 4$, contradicting $q \ge 4$. If
+$q \ge 3$ is odd, Lemma~\ref{lem:cap}(2) on $(0, m)$ gives
+$2 m \le q^{r_* - 2} + 1$; as $(q^{r_* - 2} + 1)(q - 1) \le q^{r_* - 1} - 1$,
+necessarily $r_* = r_0 + 1$ and $q^{r_* - 2} \le 2 m \le q^{r_* - 2} + 1$, so
+$2 m = q^{r_* - 2} + 1$ by parity, giving $m = (q + 1) / 2$ for $r_* = 3$. If
+$r_* \ge 4$, put $e = h_0 + h_m \neq 0$, take a $4$-dimensional
+$H \ge \spn\{h_0, h_m\}$ with $|S_H| = 2 + (q + 1)(q - 1) = q^2 + 1$, and pick
+a $2$-dimensional $M_0 \le H$ containing $e$ and missing $S_H$ (since
+$|\PG(H / \Fq e)| = q^2 + q + 1 > |S_H|$); every $3$-dimensional $P \ge M_0$
+containing $h_a$ also contains $e - h_a$, hence a paired secant, forcing size
+$q + 1$ and $(q + 1) \mid (q^2 + 1) = (q + 1)(q - 1) + 2$, contradicting
+$q \ge 3$.
+
+For sufficiency, we exhibit a projective $(2 m)$-cap $h \in \mathcal{D}_q(r_*, m)$
+in each family:
+\begin{itemize}
+\item For $q = 2$ and $m = 2^k$ ($k \ge 1$, $r_* = k + 2$): given a bijection
+  $\beta : \{0, \ldots, 2^k - 1\} \to \Ft^k$, set $h_j = (1, 0, \beta(j))$ and
+  $h_{2^k + j} = (1, 1, \beta(j))$ ($0 \le j < 2^k$), with common sum
+  $(0, 1, 0, \ldots, 0)$.
+\item For even $q \ge 4$ and $m = q / 2 + 1$ ($r_0 = r_* = 3$): partition $\Fq$
+  into $q / 2$ pairs $\{t_j, t_j + 1\}$ ($1 \le j < m$) and pair the regular
+  hyperoval~\cite{Hirschfeld1998} via $h_0 = (0, 1, 0)$, $h_m = (0, 0, 1)$,
+  $h_j = (1, t_j, t_j^2)$, $h_{m + j} = (1, t_j + 1, (t_j + 1)^2)$, with common
+  sum $(0, 1, 1)$ (while irregular hyperovals exist for even
+  $q \ge 16$~\cite{Hirschfeld1998}, the regular hyperoval suffices for every
+  even $q \ge 4$).
+\item For odd $q \ge 3$ and $m = (q + 1) / 2$ ($r_0 = 2$, $r_* = 3$): pick a
+  nonsquare $\eta \in \Fq^\times$, partition $\Fq^\times$ into $(q - 1) / 2$
+  pairs $\{t_j, \eta t_j^{-1}\}$ ($1 \le j < m$), and scale the plane
+  conic~\cite{Segre1955} via $h_0 = (1, 0, 0)$, $h_m = (0, 0, -\eta)$,
+  $h_j = \eta (\eta - t_j^2)^{-1} (1, t_j, t_j^2)$, and
+  $h_{m + j} = -t_j^2 (\eta - t_j^2)^{-1} (1, \eta t_j^{-1}, \eta^2 t_j^{-2})$,
+  with nonzero scalars and common sum $(1, 0, -\eta)$.
+\end{itemize}
+Vandermonde elimination and direct inspection of triples containing $(0, 0, 1)$
+or (in characteristic $2$) $(0, 1, 0)$ confirm $3$-independence and hence
+$d(\PC(h)) \ge 4$. Table~\ref{tab:qary} summarizes small values across
+$q \in \{2, 3, 4, 5\}$, where $d_{\max} \in \{3, 4\}$ is the largest minimum
+distance among extremal $3$-diagonal-coherent codes.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact parameters, counts, and $d_{\max}$ for small $(q, m)$ across $q \in \{2, 3, 4, 5\}$.}\label{tab:qary}
+\begin{tabular}{@{}llllllrrl@{}}
+\toprule
+$(q, m)$ & $2 m$ & $r_0,\ r_*$ & $\kappa_q,\ \kappa_q^{\mathrm{diag}}$ & $L$ & $M_q(L, m)$ & $N_q(m; E_m)$ & $N_q^{\mathrm{tot}}(m)$ & $d_{\max}$ \\
+\midrule
+$(2, 2)$ & $4$ & $3,\ 3$ & $1,\ 1$ & $3$ & $3$ & $1$ & $1$ & $4$ \\
+$(2, 3)$ & $6$ & $3,\ 3$ & $3,\ 3$ & $3$ & $1$ & $2$ & $2$ & $3$ \\
+$(2, 4)$ & $8$ & $4,\ 4$ & $4,\ 4$ & $7$ & $35$ & $10$ & $10$ & $4$ \\
+$(3, 2)$ & $4$ & $2,\ 3$ (loss) & $2,\ 1$ & $4$ & $54$ & $1$ & $2$ & $4$ \\
+$(3, 3)$ & $6$ & $3,\ 3$ & $3,\ 3$ & $4$ & $108$ & $12$ & $48$ & $3$ \\
+$(3, 4)$ & $8$ & $3,\ 3$ & $5,\ 5$ & $4$ & $81$ & $72$ & $576$ & $3$ \\
+$(3, 5)$ & $10$ & $3,\ 4$ (loss) & $7,\ 6$ & $13$ & $312741$ & $3960$ & $63360$ & $3$ \\
+$(4, 2)$ & $4$ & $2,\ 2$ & $2,\ 2$ & $1$ & $3$ & $2$ & $6$ & $3$ \\
+$(4, 3)$ & $6$ & $3,\ 3$ & $3,\ 3$ & $5$ & $2520$ & $42$ & $378$ & $4$ \\
+$(4, 4)$ & $8$ & $3,\ 3$ & $5,\ 5$ & $5$ & $9810$ & $1308$ & $35316$ & $3$ \\
+$(5, 2)$ & $4$ & $2,\ 2$ & $2,\ 2$ & $1$ & $15$ & $6$ & $24$ & $3$ \\
+$(5, 3)$ & $6$ & $2,\ 3$ (loss) & $4,\ 3$ & $6$ & $24500$ & $98$ & $1568$ & $4$ \\
+$(5, 4)$ & $8$ & $3,\ 3$ & $5,\ 5$ & $6$ & $243375$ & $7788$ & $498432$ & $3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification in Lean 4}\label{sec:lean}
+
+All definitions and theorems of this paper are formalized in the Lean~4 proof
+assistant against Mathlib in the module \texttt{Arxiv261033676.lean} (namespace
+\texttt{Arxiv261033676}), without \texttt{sorry} and depending only on the
+standard axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}.
+
+Tables~\ref{tab:defs} and~\ref{tab:lean} record the exact correspondence for
+the twenty public definitions and the twenty-two exported theorems,
+respectively.
+
+\begin{table}[htbp]
+\centering
+\caption{Public definitions in \texttt{Arxiv261033676.lean}.}\label{tab:defs}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Lean definition & Line & Lean definition & Line \\
+\midrule
+\leandecl{HasMinDist} & 54 & \leandecl{maxCodeDim} & 60 \\
+\leandecl{foldDiagMap} & 65 & \leandecl{foldDiagSubspace} & 74 \\
+\leandecl{doublingMap} & 78 & \leandecl{diagonalSubspace} & 82 \\
+\leandecl{IsQDiagCoherent} & 87 & \leandecl{IsDiagCoherent} & 94 \\
+\leandecl{maxDiagCoherentDim} & 98 & \leandecl{IsSFoldDiagCoherent} & 105 \\
+\leandecl{maxSFoldDiagDim} & 112 & \leandecl{zeroSumHyperplane} & 117 \\
+\leandecl{dualCode} & 124 & \leandecl{coveringRadius} & 138 \\
+\leandecl{hammingRedundancy} & 144 & \leandecl{qaryDiagRedundancy} & 150 \\
+\leandecl{sfoldRedundancy} & 159 & \leandecl{glOrder} & 167 \\
+\leandecl{cliqueMatchingCount} & 171 & \leandecl{orderedZeroSumPackingCount} & 180 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Exported theorem declarations in \texttt{Arxiv261033676.lean}.}\label{tab:lean}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Paper result & Lean declaration & Line \\
+\midrule
+Theorem~\ref{thm:p630}(1) & \leandecl{dual\_sphere\_packing\_obstruction} & 675 \\
+Theorem~\ref{thm:p630}(2), Prop.~\ref{prop:k16-6} & \leandecl{maxCodeDim\_sixteen\_six} & 1643 \\
+Theorem~\ref{thm:p630}(2), Prop.~\ref{prop:gold} & \leandecl{gold\_code\_parameters} & 2044 \\
+Theorem~\ref{thm:p630}(2), Props.~\ref{prop:k28-12}, \ref{prop:gold} & \leandecl{maxCodeDim\_twentyeight\_twelve} & 2072 \\
+Theorem~\ref{thm:p630}(3) & \leandecl{optimal\_32\_12\_max\_diagonal\_intersection} & 2083 \\
+Theorem~\ref{thm:p630}(4) & \leandecl{no\_optimal\_12\_diagCoherent\_32} & 2323 \\
+Theorem~\ref{thm:p630}(4) & \leandecl{problem\_6\_30\_disproof} & 2413 \\
+Theorem~\ref{thm:p630}(4) & \leandecl{problem\_6\_30\_disproof\_ge\_three} & 2423 \\
+Theorem~\ref{thm:noloss}(1) & \leandecl{diagCoherent\_d4\_exact\_dimension} & 2738 \\
+Theorem~\ref{thm:noloss}(2) & \leandecl{diagCoherent\_no\_loss\_le\_four} & 2956 \\
+Theorem~\ref{thm:noloss}(3) & \leandecl{diagCoherent\_no\_loss\_high\_distance} & 3116 \\
+Theorem~\ref{thm:noloss}(4) & \leandecl{diagCoherent\_no\_loss\_of\_gap\_le\_one} & 3454 \\
+Theorem~\ref{thm:noloss}(5) & \leandecl{diagCoherent\_plotkin\_and\_covering\_bounds} & 3480 \\
+Theorem~\ref{thm:p631}(1) & \leandecl{sfold\_diagonal\_intersection\_bound} & 3606 \\
+Theorem~\ref{thm:p631}(2), Theorem~\ref{thm:tann} & \leandecl{f2\_zero\_sum\_partition} & 5659 \\
+Theorem~\ref{thm:p631}(3) & \leandecl{problem\_6\_31\_sfold\_d3\_dichotomy} & 6079 \\
+Theorem~\ref{thm:p631}(4) & \leandecl{sfold\_three\_and\_four\_specializations} & 6169 \\
+Theorem~\ref{thm:p631}(5) & \leandecl{problem\_6\_31\_sfold\_d3\_enumeration} & 6546 \\
+Theorem~\ref{thm:p632}(1) & \leandecl{qary\_d3\_diagonal\_core\_classification} & 6808 \\
+Theorem~\ref{thm:p632}(2) & \leandecl{problem\_6\_32\_qary\_nocost\_dichotomy} & 8032 \\
+Theorem~\ref{thm:p632}(3) & \leandecl{problem\_6\_32\_qary\_enumeration} & 8125 \\
+Theorem~\ref{thm:p632}(4) & \leandecl{problem\_6\_32\_qary\_max\_distance} & 9398 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{BoseRayChaudhuri1960}
+R.~C. Bose and D.~K. Ray-Chaudhuri, \emph{On a class of error correcting binary
+group codes}, Inform. and Control \textbf{3} (1960), no.~1, 68--79,
+\url{https://doi.org/10.1016/S0019-9958(60)90287-4}.
+
+\bibitem{Delsarte1976}
+Philippe Delsarte, \emph{Association schemes and $t$-designs in regular
+semilattices}, J. Combin. Theory Ser.~A \textbf{20} (1976), no.~2, 230--243,
+\url{https://doi.org/10.1016/0097-3165(76)90017-0}.
+
+\bibitem{Gold1968}
+R.~Gold, \emph{Maximal recursive sequences with $3$-valued recursive
+cross-correlation functions}, IEEE Trans. Inform. Theory \textbf{14} (1968),
+no.~1, 154--156, \url{https://doi.org/10.1109/TIT.1968.1054106}.
+
+\bibitem{Griesmer1960}
+J.~H. Griesmer, \emph{A bound for error-correcting codes}, IBM J. Res. Develop.
+\textbf{4} (1960), no.~5, 532--542, \url{https://doi.org/10.1147/rd.45.0532}.
+
+\bibitem{Hamming1950}
+R.~W. Hamming, \emph{Error detecting and error correcting codes}, Bell System
+Tech. J. \textbf{29} (1950), no.~2, 147--160,
+\url{https://doi.org/10.1002/j.1538-7305.1950.tb00463.x}.
+
+\bibitem{Hirschfeld1998}
+J.~W.~P. Hirschfeld, \emph{Projective Geometries over Finite Fields}, 2nd ed.,
+Oxford Math. Monogr., Clarendon Press, Oxford Univ. Press, New York, 1998,
+\url{https://doi.org/10.1093/oso/9780198502951.001.0001}.
+
+\bibitem{HuffmanPless2003}
+W.~Cary Huffman and Vera Pless, \emph{Fundamentals of Error-Correcting Codes},
+Cambridge Univ. Press, Cambridge, 2003,
+\url{https://doi.org/10.1017/CBO9780511807077}.
+
+\bibitem{Kim2026}
+Jon-Lark Kim, \emph{Extremal diagonal-coherent binary codes: shortened Hamming
+cores, deep holes, and the 64 I-Ching hexagrams}, preprint (2026),
+arXiv:2610.33676v1, \url{https://arxiv.org/abs/2610.33676}.
+
+\bibitem{MacWilliams1963}
+Jessie MacWilliams, \emph{A theorem on the distribution of weights in a
+systematic code}, Bell System Tech. J. \textbf{42} (1963), no.~1, 79--94,
+\url{https://doi.org/10.1002/j.1538-7305.1963.tb04003.x}.
+
+\bibitem{Plotkin1960}
+M.~Plotkin, \emph{Binary codes with specified minimum distance}, IRE Trans.
+Inform. Theory \textbf{6} (1960), no.~4, 445--450,
+\url{https://doi.org/10.1109/TIT.1960.1057584}.
+
+\bibitem{Segre1955}
+Beniamino Segre, \emph{Ovals in a finite projective plane}, Canad. J. Math.
+\textbf{7} (1955), 414--416, \url{https://doi.org/10.4153/CJM-1955-045-x}.
+
+\bibitem{Tannenbaum1983}
+Peter Tannenbaum, \emph{Partitions of $Z_2^n$}, SIAM J. Algebraic Discrete
+Methods \textbf{4} (1983), no.~1, 22--29,
+\url{https://doi.org/10.1137/0604004}.
+
+\end{thebibliography}
+
+\end{document}

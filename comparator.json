@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv261033676.dual_sphere_packing_obstruction",
+    "Arxiv261033676.maxCodeDim_sixteen_six",
+    "Arxiv261033676.gold_code_parameters",
+    "Arxiv261033676.maxCodeDim_twentyeight_twelve",
+    "Arxiv261033676.optimal_32_12_max_diagonal_intersection",
+    "Arxiv261033676.no_optimal_12_diagCoherent_32",
+    "Arxiv261033676.problem_6_30_disproof",
+    "Arxiv261033676.problem_6_30_disproof_ge_three",
+    "Arxiv261033676.diagCoherent_d4_exact_dimension",
+    "Arxiv261033676.diagCoherent_no_loss_le_four",
+    "Arxiv261033676.diagCoherent_no_loss_high_distance",
+    "Arxiv261033676.diagCoherent_no_loss_of_gap_le_one",
+    "Arxiv261033676.diagCoherent_plotkin_and_covering_bounds",
+    "Arxiv261033676.sfold_diagonal_intersection_bound",
+    "Arxiv261033676.f2_zero_sum_partition",
+    "Arxiv261033676.problem_6_31_sfold_d3_dichotomy",
+    "Arxiv261033676.sfold_three_and_four_specializations",
+    "Arxiv261033676.problem_6_31_sfold_d3_enumeration",
+    "Arxiv261033676.qary_d3_diagonal_core_classification",
+    "Arxiv261033676.problem_6_32_qary_nocost_dichotomy",
+    "Arxiv261033676.problem_6_32_qary_enumeration",
+    "Arxiv261033676.problem_6_32_qary_max_distance"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,285 @@
+version: "v0.4"
+
+project:
+  name: "arxiv-2610-33676"
+  description: >-
+    Lean 4 / Mathlib formalization of the companion paper
+    paper/arxiv_2610_33676.tex resolving Problems 6.30, 6.31, and 6.32 of
+    Jon-Lark Kim on diagonal-coherent linear codes (arXiv:2610.33676v1, 2026).
+    Establishes the general binary dual sphere-packing obstruction
+    sum_{j = 0}^e C(m, j) <= 2^{dim C - dim(C cap Delta_m)} when
+    d(C^perp) >= 4 e + 1; proves kappa_2(16, 6) = 7, kappa_2(28, 12) = 7, and
+    kappa_2(32, 12) = 11 via Krawtchouk moment inequalities, the extended
+    double-error-correcting BCH [16, 7, 6]_2 code, and the extended Gold family
+    [2^{2 t + 1}, 4 t + 3, >= 2^{2 t} - 2^t]_2; shows that every [32, 11, >= 12]_2
+    code satisfies d(C^perp) >= 5 and |C cap Delta_{16}| <= 64 (sharp, attained
+    by a trace-hyperplane-ordered extended Gold code), refuting Problem 6.30 at
+    (m, d) = (16, 12) with 8 <= kappa_2^{diag}(16, 12) <= 10 < 11; proves
+    unconditional zero dimension loss for 1 <= d <= 4 (m >= 2), m < d <= 2 m
+    (m >= 1), and gap <= 1, plus general Plotkin and covering-radius sandwich
+    bounds; resolves Problem 6.31 at d = 3 for all s >= 3 and m >= 2 via a
+    constructive proof of Tannenbaum's zero-sum partition theorem for
+    F_2^r \ {0}, yielding exact dimension dichotomy, s = 3 and s = 4 criteria,
+    and enumeration; and resolves Problem 6.32 over every finite field F_q
+    (m >= 2, d = 3) with core classification, characteristic-parity no-loss
+    dichotomy, complete-graph matching enumeration, and the exact d = 4
+    maximum-distance trichotomy.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.CO", "cs.DM", "cs.IT"]
+  msc2020: ["94B05", "94B65", "05B25", "51E22"]
+
+sources:
+  - title: "Diagonal-Coherent Linear Codes: Higher-Distance Obstructions, Multi-Fold Zero-Sum Packings, and Finite-Field Extensions"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/arxiv_2610_33676.tex"
+    relationship: "other"
+    note: "Complete resolution of Problems 6.30, 6.31, and 6.32 of arXiv:2610.33676v1: negative resolution of Problem 6.30 at (m, d) = (16, 12) via dual sphere-packing, Krawtchouk moments, extended BCH [16, 7, 6]_2, and extended Gold [32, 11, 12]_2 codes alongside sharp no-loss regimes and sandwich bounds; complete s-fold binary d = 3 dichotomy and enumeration via constructive zero-sum partitions of F_2^r \\ {0}; and complete q-ary d = 3 core classification, parity dichotomy, matching enumeration, and d = 4 trichotomy, formalized in Lean 4 with companion AMS LaTeX paper (paper/arxiv_2610_33676.tex, paper/arxiv_2610_33676.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Extremal diagonal-coherent binary codes: shortened Hamming cores, deep holes, and the 64 I-Ching hexagrams"
+    authors:
+      - "Jon-Lark Kim"
+    id: "https://arxiv.org/abs/2610.33676"
+    type: "paper"
+    location: "arXiv:2610.33676v1 (October 24, 2026)"
+    relationship: "background"
+    note: "Introduces diagonal-coherent linear codes (Section 6), establishes zero dimension loss, exact enumeration, and distance-4 power-of-2 classification for binary 3-diagonal-coherent codes (Theorems 6.6 and 6.7, Corollary 6.11), and poses Problems 6.30, 6.31, and 6.32."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Partitions of Z_2^n"
+    authors:
+      - "Peter Tannenbaum"
+    id: "https://doi.org/10.1137/0604004"
+    type: "paper"
+    location: "SIAM J. Algebraic Discrete Methods 4 (1983), no. 1, 22-29"
+    relationship: "background"
+    note: "Characterizes partitions of F_2^r \\ {0} into zero-sum subsets of prescribed sizes at least 3, reproved constructively from scratch in Arxiv261033676.lean to resolve Problem 6.31."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Maximal recursive sequences with 3-valued recursive cross-correlation functions"
+    authors:
+      - "R. Gold"
+    id: "https://doi.org/10.1109/TIT.1968.1054106"
+    type: "paper"
+    location: "IEEE Trans. Inform. Theory 14 (1968), no. 1, 154-156"
+    relationship: "background"
+    note: "Introduces the binary trace-code family whose overall parity extensions yield [2^{2 t + 1}, 4 t + 3, >= 2^{2 t} - 2^t]_2 codes and the optimal [32, 11, 12]_2 code achieving |G cap Delta_{16}| = 64."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Projective Geometries over Finite Fields"
+    authors:
+      - "J. W. P. Hirschfeld"
+    id: "https://doi.org/10.1093/oso/9780198502951.001.0001"
+    type: "book"
+    location: "2nd ed., Oxford Mathematical Monographs, Clarendon Press, Oxford University Press, New York, 1998"
+    relationship: "background"
+    note: "Reference for projective arcs, plane conics, regular hyperovals, and caps over finite fields entering the maximum-distance trichotomy for Problem 6.32."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete proofs of all 22 exported theorems in namespace Arxiv261033676:
+    the general dual sphere-packing obstruction
+    (dual_sphere_packing_obstruction), the exact optimal dimensions
+    kappa_2(16, 6) = 7, kappa_2(32, 12) = 11, and kappa_2(28, 12) = 7 together
+    with the extended Gold family (maxCodeDim_sixteen_six, gold_code_parameters,
+    maxCodeDim_twentyeight_twelve), the sharp maximum diagonal intersection 64
+    for [32, 11, >= 12]_2 codes and negative resolution of Problem 6.30 across
+    both 1 <= d <= 2 m and 3 <= d <= 2 m (optimal_32_12_max_diagonal_intersection,
+    no_optimal_12_diagCoherent_32, problem_6_30_disproof,
+    problem_6_30_disproof_ge_three); the exact d = 4 formula, unconditional
+    d <= 4, d > m, and gap <= 1 zero-loss theorems, and Plotkin plus
+    covering-radius sandwich bounds (diagCoherent_d4_exact_dimension,
+    diagCoherent_no_loss_le_four, diagCoherent_no_loss_high_distance,
+    diagCoherent_no_loss_of_gap_le_one, diagCoherent_plotkin_and_covering_bounds);
+    the s-fold intersection bound, constructive zero-sum partition and packing
+    theorem for F_2^r \ {0}, s-fold d = 3 dimension dichotomy, s = 3 and s = 4
+    criteria, and exact enumeration (sfold_diagonal_intersection_bound,
+    f2_zero_sum_partition, problem_6_31_sfold_d3_dichotomy,
+    sfold_three_and_four_specializations, problem_6_31_sfold_d3_enumeration);
+    and the q-ary d = 3 core classification, parity no-loss dichotomy, exact
+    matching enumeration, and d = 4 maximum-distance trichotomy
+    (qary_d3_diagonal_core_classification, problem_6_32_qary_nocost_dichotomy,
+    problem_6_32_qary_enumeration, problem_6_32_qary_max_distance).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: >-
+        Gemini multi-agent system performing proof construction, Lean 4
+        formalization against Mathlib, kernel and axiom verification,
+        comparator checking, and AMS paper preparation.
+      scope: >-
+        Dual sphere-packing and Krawtchouk moment disproof of Problem 6.30,
+        boundary no-loss and sandwich theorems, constructive zero-sum partition
+        resolution of Problem 6.31, finite-field dichotomy, matching
+        enumeration, and projective-cap distance-4 classification for Problem
+        6.32, Lean 4 formalization in Arxiv261033676.lean, and companion
+        exposition paper/arxiv_2610_33676.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Verified all 20 public definitions and 22 theorem statements against
+    Problems 6.30, 6.31, and 6.32 of arXiv:2610.33676v1, independently checked
+    all Krawtchouk identities, BCH and Gold code constructions, zero-sum
+    gadgets, and small-parameter enumerations in Python, verified zero-sorry
+    and standard-axiom-only compilation under mathlibStandardSet linters,
+    checked Challenge.lean against Solution.lean with comparator, and verified
+    declaration-by-declaration alignment with paper/arxiv_2610_33676.tex.
+
+dependencies:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  mathlib: "v4.35.0-rc2"
+
+entrypoints:
+  - path: "Arxiv261033676.lean"
+    description: >-
+      Self-contained definitions and proofs resolving Problems 6.30, 6.31, and
+      6.32 of arXiv:2610.33676v1 on binary higher-distance, multi-fold binary,
+      and general finite-field diagonal-coherent linear codes.
+  - path: "Challenge.lean"
+    description: >-
+      Statement-only challenge module containing all 20 tactic-free public
+      definitions and 22 exported theorem signatures for comparator
+      verification.
+  - path: "Solution.lean"
+    description: >-
+      Solution module importing Arxiv261033676 for kernel-level verification
+      against Challenge.lean via comparator.
+
+alignment:
+  definitions: "matched"
+  statements:
+    - source: "Theorem 1.1(1) and Section 3.1 (paper/arxiv_2610_33676.tex)"
+      lean: "Arxiv261033676.dual_sphere_packing_obstruction"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "General binary dual sphere-packing bound sum_{j = 0}^e C(m, j) <= 2^{dim C - dim(C cap Delta_m)} whenever d(C^perp) >= 4 e + 1."
+    - source: "Theorem 1.1(2) and Proposition 3.2 (paper/arxiv_2610_33676.tex)"
+      lean: "Arxiv261033676.maxCodeDim_sixteen_six"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Exact optimal binary dimension kappa_2(16, 6) = 7 via quadratic Krawtchouk bound kappa_2(13, 6) <= 4 and the extended BCH [16, 7, 6]_2 code."
+    - source: "Theorem 1.1(2) and Proposition 3.4 (paper/arxiv_2610_33676.tex)"
+      lean: "Arxiv261033676.gold_code_parameters"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Existence of extended Gold [2^{2 t + 1}, 4 t + 3, >= 2^{2 t} - 2^t]_2 codes for all t >= 1 and exact optimal dimension kappa_2(32, 12) = 11."
+    - source: "Theorem 1.1(2), Proposition 3.3, and Proposition 3.4 (paper/arxiv_2610_33676.tex)"
+      lean: "Arxiv261033676.maxCodeDim_twentyeight_twelve"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Exact optimal binary dimension kappa_2(28, 12) = 7 from the cubic Krawtchouk upper bound and four-fold shortening of the [32, 11, 12]_2 code."
+    - source: "Theorem 1.1(3) and Section 3.3 (paper/arxiv_2610_33676.tex)"
+      lean: "Arxiv261033676.optimal_32_12_max_diagonal_intersection"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Sharp bound d(C^perp) >= 5 and |C cap Delta_{16}| <= 64 for every binary [32, 11, >= 12]_2 code, with equality attained by a trace-hyperplane-ordered extended Gold code."
+    - source: "Theorem 1.1(4) and Section 3.3 (paper/arxiv_2610_33676.tex); arXiv:2610.33676v1 Problem 6.30"
+      lean: "Arxiv261033676.no_optimal_12_diagCoherent_32"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Nonexistence of a 12-diagonal-coherent code of optimal dimension kappa_2(32, 12) = 11, together with 8 <= kappa_2^{diag}(16, 12) <= 10."
+    - source: "Theorem 1.1(4) (paper/arxiv_2610_33676.tex); arXiv:2610.33676v1 Problem 6.30"
+      lean: "Arxiv261033676.problem_6_30_disproof"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Negative resolution of Problem 6.30 of arXiv:2610.33676v1 over m >= 2 and 1 <= d <= 2 m, witnessed by (m, d) = (16, 12)."
+    - source: "Theorem 1.1(4) (paper/arxiv_2610_33676.tex); arXiv:2610.33676v1 Problem 6.30"
+      lean: "Arxiv261033676.problem_6_30_disproof_ge_three"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Negative resolution of Problem 6.30 restricted to error-correcting distances 3 <= d <= 2 m (m >= 2), witnessed by (m, d) = (16, 12)."
+    - source: "Theorem 1.2(1) and Section 4.1 (paper/arxiv_2610_33676.tex)"
+      lean: "Arxiv261033676.diagCoherent_d4_exact_dimension"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Exact d = 4 dimension kappa_2^{diag}(m, 4) = kappa_2(2 m, 4) = 2 m - r_4 and unique intersection iota(E_m) for all m >= 2."
+    - source: "Theorem 1.2(2) and Section 4.1 (paper/arxiv_2610_33676.tex)"
+      lean: "Arxiv261033676.diagCoherent_no_loss_le_four"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Universal zero dimension loss kappa_2^{diag}(m, d) = kappa_2(2 m, d) for all m >= 2 and 1 <= d <= 4."
+    - source: "Theorem 1.2(3) and Section 4.2 (paper/arxiv_2610_33676.tex)"
+      lean: "Arxiv261033676.diagCoherent_no_loss_high_distance"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Bound kappa_2(2 m, d) <= kappa_2(m, ceil(d / 2)) + 1 and universal high-distance zero loss kappa_2^{diag}(m, d) = kappa_2(2 m, d) for all m >= 1 and m < d <= 2 m."
+    - source: "Theorem 1.2(4) and Section 4.2 (paper/arxiv_2610_33676.tex)"
+      lean: "Arxiv261033676.diagCoherent_no_loss_of_gap_le_one"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Zero dimension loss kappa_2^{diag}(m, d) = kappa_2(2 m, d) whenever m >= 1, 1 <= d <= 2 m, and kappa_2(2 m, d) <= kappa_2(m, ceil(d / 2)) + 1."
+    - source: "Theorem 1.2(5) and Section 4.2 (paper/arxiv_2610_33676.tex)"
+      lean: "Arxiv261033676.diagCoherent_plotkin_and_covering_bounds"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Plotkin lower bound kappa_2(m, ceil(d / 2)) + kappa_2(m, d) <= kappa_2^{diag}(m, d) <= kappa_2(2 m, d) and covering-radius upper bound kappa_2^{diag}(m, d) <= kappa_2(m, ceil(d / 2)) + kappa_2(m, d - 2 rho)."
+    - source: "Theorem 1.3(1) and Section 5.2 (paper/arxiv_2610_33676.tex); arXiv:2610.33676v1 Problem 6.31"
+      lean: "Arxiv261033676.sfold_diagonal_intersection_bound"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "General s-fold diagonal bound |C cap Delta_m^{(s)}| <= 2^{kappa_2(m, ceil(d / s))} and equivalence of s-fold 3-diagonal-coherence with Delta_m^{(s)} <= C for s >= 3."
+    - source: "Theorem 1.3(2), Theorem 5.4, and Section 5.1 (paper/arxiv_2610_33676.tex)"
+      lean: "Arxiv261033676.f2_zero_sum_partition"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Constructive zero-sum partition theorem for F_2^r \\ {0} (r >= 2) into parts >= 3 and exact zero-sum s-set packing criterion s m <= 2^r - 1 with 2^r - 1 - s m outside {1, 2}."
+    - source: "Theorem 1.3(3) and Section 5.2 (paper/arxiv_2610_33676.tex); arXiv:2610.33676v1 Problem 6.31"
+      lean: "Arxiv261033676.problem_6_31_sfold_d3_dichotomy"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Exact s-fold binary d = 3 dimension formula kappa_2^{(s, diag)}(m, 3) = s m - r_*(s, m) and zero-loss versus one-bit-loss dichotomy for all s >= 3 and m >= 2."
+    - source: "Theorem 1.3(4) and Section 5.2 (paper/arxiv_2610_33676.tex); arXiv:2610.33676v1 Problem 6.31"
+      lean: "Arxiv261033676.sfold_three_and_four_specializations"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Closed-form specializations showing a one-bit loss at s = 3 iff 3 m + 2 = 2^{2 t + 1} (t >= 1) and unconditional zero loss at s = 4 for all m >= 2."
+    - source: "Theorem 1.3(5) and Section 5.2 (paper/arxiv_2610_33676.tex); arXiv:2610.33676v1 Problem 6.31"
+      lean: "Arxiv261033676.problem_6_31_sfold_d3_enumeration"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Exact enumeration identity N^{(s)}(m) * |GL_{r_*}(F_2)| = (s!)^m * P(r_*, s, m) for extremal s-fold binary 3-diagonal-coherent codes (s >= 3, m >= 2)."
+    - source: "Theorem 1.4(1) and Section 6.1 (paper/arxiv_2610_33676.tex); arXiv:2610.33676v1 Problem 6.32"
+      lean: "Arxiv261033676.qary_d3_diagonal_core_classification"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Classification and exact count (q - 1)^{m - 1} of [m, m - 1, >= 2]_q diagonal cores, core uniqueness, and monomial core-independence over every finite field F_q (m >= 2)."
+    - source: "Theorem 1.4(2) and Section 6.2 (paper/arxiv_2610_33676.tex); arXiv:2610.33676v1 Problem 6.32"
+      lean: "Arxiv261033676.problem_6_32_qary_nocost_dichotomy"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Exact q-ary d = 3 dimension formula kappa_q^{diag}(m, 3) = 2 m - r_*(q, m), with universal zero loss for even q and zero-loss iff 2 m <= q^{r_0 - 1} - 1 (else one-symbol loss) for odd q."
+    - source: "Theorem 1.4(3) and Section 6.2 (paper/arxiv_2610_33676.tex); arXiv:2610.33676v1 Problem 6.32"
+      lean: "Arxiv261033676.problem_6_32_qary_enumeration"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Exact fixed-core and total counts of extremal q-ary 3-diagonal-coherent codes via m-edge matchings M_q(L, m) in L K_q, with closed forms M_2(L, m) = C(L, m) and M_3(L, m) = 3^m C(L, m)."
+    - source: "Theorem 1.4(4) and Section 6.3 (paper/arxiv_2610_33676.tex); arXiv:2610.33676v1 Problem 6.32"
+      lean: "Arxiv261033676.problem_6_32_qary_max_distance"
+      module: "Arxiv261033676"
+      status: "proved"
+      note: "Exact range d(C) in {3, 4} and maximum-distance d = 4 trichotomy for extremal q-ary 3-diagonal-coherent codes: (q = 2, m = 2^k, k >= 1), (even q >= 4, m = q / 2 + 1), or (odd q >= 3, m = (q + 1) / 2)."
